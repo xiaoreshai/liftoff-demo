@@ -1,40 +1,3744 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Liftoff · Campaign 管理</title>
-
-<style>
-:root{--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;--font-mono:Consolas,monospace;--color-background-primary:#fff;--color-background-secondary:#f5f7fa;--color-background-tertiary:#edf1f5;--color-background-info:#edf5ff;--color-background-warning:#fff8eb;--color-background-success:#edf8f1;--color-background-danger:#fff1f0;--color-text-primary:#202c3b;--color-text-secondary:#59697c;--color-text-tertiary:#7e8a99;--color-text-info:#245ca6;--color-text-warning:#85632a;--color-text-success:#277151;--color-text-danger:#bd3b3b;--color-border-tertiary:#e5e9ef;--color-border-secondary:#d4dce6;--color-border-primary:#a8b5c4;--border-radius-md:7px;--border-radius-lg:10px;--border-radius-xl:14px}
-*{box-sizing:border-box}body{margin:0;background:var(--color-background-secondary);color:var(--color-text-primary);font:14px/1.5 var(--font-sans)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a4c5f2;outline-offset:2px}.cowork-responsive-root{max-width:1600px;margin:auto;padding:0 26px 30px}.brandbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--color-border-tertiary);gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:32px;height:32px;border-radius:8px;background:#315e8f;color:white;display:grid;place-items:center;font-weight:800}.brand strong{font-size:20px}.brand small{border-left:1px solid var(--color-border-secondary);padding-left:12px;color:var(--color-text-secondary)}.tag{font-size:12px;background:var(--color-background-warning);color:var(--color-text-warning);padding:4px 9px;border-radius:5px}.intro{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:25px 0 17px;flex-wrap:wrap}h1{font-size:23px;letter-spacing:-.5px;margin:0 0 4px}p{margin:0}.subtle{color:var(--color-text-secondary);font-size:13px}.btn{padding:7px 12px;border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}.btn.primary{background:#315e8f;border-color:#315e8f;color:#fff}.btn:hover:not(:disabled){filter:brightness(.96)}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:12px 16px;border:1px solid #eadbc0;border-left:3px solid #bf924c;background:var(--color-background-warning);border-radius:var(--border-radius-md);margin-bottom:17px;font-size:13px;color:var(--color-text-warning)}.notice p+p{margin-top:3px}.toolbar{padding:13px 15px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.toolbar input{min-width:160px;flex:1;max-width:400px}.field,input,select{border:1px solid var(--color-border-secondary);padding:8px 10px;border-radius:6px;background:var(--color-background-primary);color:var(--color-text-primary)}.toolbar label{font-size:12px;color:var(--color-text-secondary);display:flex;gap:8px;align-items:center}.summary{font-size:12px;color:var(--color-text-secondary);margin-left:auto;font-variant-numeric:tabular-nums}.os-section{margin-bottom:24px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.section-head h2{font-size:16px;margin:0;display:flex;align-items:center;gap:10px}.os-badge{width:27px;height:27px;background:var(--color-background-primary);border:1px solid var(--color-border-secondary);border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700}.table-wrap{overflow-x:auto;border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-primary)}table{border-collapse:collapse;width:100%;min-width:930px;table-layout:fixed}th{background:var(--color-background-tertiary);text-align:left;font-size:12px;color:var(--color-text-secondary);font-weight:600;padding:11px 12px;white-space:nowrap}td{padding:12px;border-top:1px solid var(--color-border-tertiary);vertical-align:top;font-size:13px}tbody tr:hover{background:#fafbfd}th:nth-child(1){width:72px}th:nth-child(2){width:45%}th:nth-child(3){width:72px}th:nth-child(4){width:100px}th:nth-child(5){width:210px}.number{text-align:right;font-variant-numeric:tabular-nums}.name{font-size:13px;font-weight:500;overflow-wrap:anywhere}.meta{display:block;color:var(--color-text-tertiary);font-size:11px;margin-top:3px}.switch{border:none;width:34px;height:20px;border-radius:20px;background:#b8c2ce;padding:2px;position:relative;margin-top:3px}.switch span{display:block;width:16px;height:16px;border-radius:50%;background:white;transition:transform .15s}.switch.on{background:#308466}.switch.on span{transform:translateX(14px)}.budget{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}.edit-btn{color:var(--color-text-info);background:var(--color-background-info);border:1px solid #d3e2f5;border-radius:5px;padding:3px 9px;font-size:12px}.record{font-size:11px;color:var(--color-text-secondary);line-height:1.65}.record .pending{display:inline-block;color:var(--color-text-warning);background:var(--color-background-warning);padding:1px 5px;border-radius:3px}.empty{padding:28px;color:var(--color-text-secondary);text-align:center}.footer{padding:12px 0;color:var(--color-text-tertiary);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.tabs{display:flex;gap:8px}.link{color:var(--color-text-info);background:none;border:none;padding:0;font-size:12px}.dialog-wrap{position:fixed;inset:0;background:rgba(24,38,54,.38);display:flex;justify-content:center;align-items:center;padding:16px;z-index:30}.dialog{background:var(--color-background-primary);padding:24px;border-radius:var(--border-radius-xl);box-shadow:0 20px 80px #18263830;width:510px;max-width:100%;max-height:88vh;overflow-y:auto}.dialog.wide{width:780px}.dialog h2{font-size:18px;margin:0 0 14px}.dialog p{font-size:13px;color:var(--color-text-secondary);margin:9px 0}.dialog label{display:block;font-size:13px;margin:14px 0 5px}.dialog input{width:100%}.budget-preview{margin:15px 0;padding:12px;background:var(--color-background-info);border-radius:7px;font-size:16px;text-align:center;font-variant-numeric:tabular-nums}.app-control{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-secondary)}.dialog .actions{justify-content:flex-end;margin-top:20px}.detail{background:var(--color-background-secondary);padding:12px;border-radius:7px;font-size:13px;overflow-wrap:anywhere}.detail div{margin:5px 0}.diff{font-size:21px;text-align:center;padding:15px;font-variant-numeric:tabular-nums}.error{color:var(--color-text-danger);font-size:12px;margin:7px 0;min-height:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#24374e;color:white;max-width:90vw;padding:12px 20px;border-radius:8px;box-shadow:0 8px 28px #24374e22;z-index:50;font-size:13px}.json{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--color-background-secondary);padding:12px;border-radius:7px}.history-item{padding:12px 0;border-bottom:1px solid var(--color-border-tertiary);font-size:13px}.scroll-hint{display:none}
-@media(max-width:768px){.cowork-responsive-root{padding:0 14px 22px}.brand small{display:none}.intro{padding-top:20px}h1{font-size:20px}.toolbar{padding:10px}.summary{margin-left:0;width:100%}.toolbar input{max-width:none;min-width:100%;width:100%}.scroll-hint{display:inline;color:var(--color-text-tertiary);font-size:11px}.dialog{padding:18px}.notice{font-size:12px}.footer{display:block}.brandbar .tag{font-size:11px}.actions .btn{font-size:12px}.toolbar label{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
-<body><main class="app cowork-responsive-root">
-<header class="brandbar cowork-responsive-header"><div class="brand"><span class="logo">L</span><strong>Liftoff</strong><small>投放操作台</small></div><span class="tag" id="mode-tag">演示版</span></header>
-<section class="intro cowork-responsive-section"><div><h1>Campaign 管理</h1><p class="subtle">Demo App · 全部为模拟数据，修改只在当前页面生效。</p></div><div class="actions cowork-responsive-toolbar"><button class="btn" id="settings">重置演示</button></div></section>
-<aside class="notice" id="connection-note" hidden></aside>
-<div class="toolbar cowork-responsive-toolbar"><div class="app-control">App <strong>Demo App</strong></div><input id="search" type="search" placeholder="搜索 campaign / ID / 国家" aria-label="搜索campaign名称"><label>OS <select id="os"><option value="all">全部</option><option value="android">Android</option><option value="ios">iOS</option></select></label><label>状态 <select id="status-filter"><option value="all">全部</option><option value="active">开启</option><option value="paused">暂停</option></select></label><button class="btn" id="refresh">刷新列表</button><div class="summary" id="list-summary"></div></div>
-<section class="os-section cowork-responsive-section"><div class="section-head"><h2><span class="os-badge">A</span>Android <span class="subtle" id="android-count"></span></h2><span class="scroll-hint">左右滑动查看完整表格 →</span></div><div id="android-table" class="table-wrap cowork-responsive-table-wrap"></div></section>
-<section class="os-section cowork-responsive-section"><div class="section-head"><h2><span class="os-badge">i</span>iOS <span class="subtle" id="ios-count"></span></h2><span class="scroll-hint">左右滑动查看完整表格 →</span></div><div id="ios-table" class="table-wrap cowork-responsive-table-wrap"></div></section>
-
-<footer class="footer"><span>Campaign Management · 全部 campaign · 预算单位 USD</span><span id="storage-info"></span></footer>
-<div id="dialogs"></div><div id="toasts" aria-live="polite"></div>
-</main><script>'use strict';
-const $=id=>document.getElementById(id);
-const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
-let rows=[],token='',configured=false,appIds=[],busy=false,loaded=false,toastTimer;
-const money=n=>n===null?'—':'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const statusName=s=>s==='active'?'开启':s==='paused'?'暂停':'未知';
-const sample=()=>['SG','MY','TW','JP','HK','DE','US','FR'].map((c,i)=>({id:'DEMO-00'+(i+1),name:c+' · '+['Acquisition','Retention','Install'][i%3],os:i<4?'android':'ios',countries:[c],status:i%4===3?'paused':'active',dailyCap:100+i*50}));
-async function req(path,body){return body?{verified:true,value:body.value}:{campaigns:rows}}
-function toast(t){clearTimeout(toastTimer);$('toasts').replaceChildren(el('div','toast',t));toastTimer=setTimeout(()=>$('toasts').replaceChildren(),6000);}
-function notice(t){$('connection-note').textContent=t;$('connection-note').hidden=!t;}
-function render(){let visible=0;const q=$('search').value.trim().toLowerCase();for(const os of ['android','ios']){const all=rows.filter(r=>r.os===os);const list=all.filter(r=>($('os').value==='all'||$('os').value===os)&&($('status-filter').value==='all'||$('status-filter').value===r.status)&&(!q||r.name.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||r.countries.join(',').toLowerCase().includes(q)));visible+=list.length;$(os+'-count').textContent=list.length+' / '+all.length;const table=el('table'),head=el('thead'),hr=el('tr');['状态','Campaign name','OS','国家','每日预算（USD）'].forEach((t,i)=>{const th=el('th',i===4?'number':'',t);th.scope='col';hr.append(th);});head.append(hr);table.append(head);const body=el('tbody');for(const r of list){const tr=el('tr'),state=el('td'),sw=el('button','switch'+(r.status==='active'?' on':''));sw.type='button';sw.role='switch';sw.setAttribute('aria-checked',String(r.status==='active'));sw.setAttribute('aria-label',(r.status==='active'?'暂停 ':'开启 ')+r.name);sw.disabled=busy;sw.append(el('span'));sw.addEventListener('click',()=>edit(r,'status'));state.append(sw,el('span','meta',statusName(r.status)));const name=el('td');name.append(el('div','name',r.name),el('span','meta','ID '+r.id));const geo=(r.countryTargetingType==='blocklist'?'排除：':'')+(r.countries.length?r.countries.join(', '):'全部');tr.append(state,name,el('td','',os==='android'?'Android':'iOS'),el('td','',geo));const budget=el('td','number'),wrap=el('div','budget'),b=el('button','edit-btn','编辑');b.disabled=busy||r.dailyCap===null;b.addEventListener('click',()=>edit(r,'dailyCap'));wrap.append(el('span','',money(r.dailyCap)),b);budget.append(wrap);tr.append(budget);body.append(tr);}if(!list.length){const tr=el('tr'),td=el('td','empty',busy?'正在读取…':!configured?'点击右上角「连接设置」配置 Liftoff。':!loaded?'配置完成后点击「刷新列表」。':'没有符合条件的 campaign');td.colSpan=5;tr.append(td);body.append(tr);}table.append(body);$(os+'-table').replaceChildren(table);} $('list-summary').textContent='显示 '+visible+' / '+rows.length+' 个 campaign';$('refresh').disabled=busy;$('settings').disabled=busy;}
-function close(){if(!busy)$('dialogs').replaceChildren();}
-function dialog(title){$('dialogs').replaceChildren();const mask=el('div','dialog-wrap'),box=el('section','dialog');box.role='dialog';box.setAttribute('aria-modal','true');box.setAttribute('aria-label',title);box.tabIndex=-1;box.append(el('h2','',title));mask.append(box);mask.addEventListener('click',e=>{if(e.target===mask)close();});$('dialogs').append(mask);box.focus();return box;}
-function cancel(){const b=el('button','btn','取消');b.type='button';b.addEventListener('click',close);return b;}
-async function refresh(){if(busy)return;busy=true;loaded=false;render();notice('正在读取 Demo App 的 campaign 和日预算…');try{rows=(await req('/api/campaigns')).campaigns;loaded=true;$('mode-tag').textContent='演示版';notice(rows.some(r=>r.dailyCap===null)?'部分 campaign 未返回日预算，暂不可编辑。':'');$('storage-info').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});}catch(e){rows=[];$('mode-tag').textContent='未连接';notice(e.message);}finally{busy=false;render();}}
-function edit(r,field){if(busy)return;const old=r[field],box=dialog(field==='dailyCap'?'修改每日预算':r.status==='active'?'暂停 campaign':'开启 campaign');box.append(el('div','detail',r.name+' · '+r.os+' · '+r.countries.join(', ')));const form=el('form');let input,target=field==='status'?(old==='active'?'paused':'active'):null;if(field==='dailyCap'){const label=el('label','','新每日预算（USD）');input=el('input');input.type='number';input.min='0';input.step='1';input.required=true;input.value=old;label.append(input);form.append(label);const preview=el('div','budget-preview');const update=()=>preview.textContent=money(old)+' → '+(input.value?money(Number(input.value)):'—');input.addEventListener('input',update);update();form.append(preview);}else form.append(el('div','budget-preview',statusName(old)+' → '+statusName(target)));const err=el('div','error');err.setAttribute('aria-live','polite');const actions=el('div','actions'),submit=el('button','btn primary','确认模拟修改'),cancelBtn=cancel();submit.type='submit';actions.append(cancelBtn,submit);form.append(err,actions);box.append(form);(input||submit).focus();form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;if(field==='dailyCap')target=Number(input.value);if(target===old){err.textContent='数值没有变化。';return;}busy=true;submit.disabled=true;cancelBtn.disabled=true;submit.textContent='正在提交并回查…';render();try{const d=await req('/api/campaigns/'+encodeURIComponent(r.id),{field,value:target,expected:old});if(!d.verified)throw Error('结果尚未确认，请刷新。');r[field]=d.value;busy=false;close();toast('演示修改成功，仅本页有效。');}catch(ex){err.textContent=ex.message;submit.textContent='请关闭后刷新核对';/* Do not offer a blind repeat of an uncertain write. */}finally{busy=false;cancelBtn.disabled=false;render();}});}
-function settings(){rows=sample();$('search').value='';$('os').value=$('status-filter').value='all';refresh()}
-for(const id of ['search','os','status-filter'])$(id).addEventListener(id==='search'?'input':'change',render);
-$('settings').addEventListener('click',settings);$('refresh').addEventListener('click',refresh);
-document.addEventListener('keydown',e=>{const box=$('dialogs').querySelector('.dialog');if(!box)return;if(e.key==='Escape')close();if(e.key==='Tab'){const nodes=[...box.querySelectorAll('button,input,select')].filter(x=>!x.disabled&&!x.hidden);if(!nodes.length){e.preventDefault();return;}const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&(document.activeElement===first||!nodes.includes(document.activeElement))){e.preventDefault();last.focus();}else if(!e.shiftKey&&(document.activeElement===last||!nodes.includes(document.activeElement))){e.preventDefault();first.focus();}}});
-configured=true;settings();</script></body></html>
+<html lang="zh-CN" data-preview-responsive-runtime data-um-id="artifact-root" data-um-editor-version="2" data-um-artifact-kind="html" data-um-editable="style resize" data-um-style="background spacing border size layout">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Liftoff · Campaign 管理｜公开演示</title>
+    <style>
+      /* Inline tokens for standalone file:// and offline deployments */
+      :root,
+      [data-theme='dark'] {
+        color-scheme: light;
+        --font-sans:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+        --font-mono: Consolas, monospace;
+        --font-serif: Georgia, serif;
+        --color-background-primary: #fff;
+        --color-background-secondary: #f5f7fa;
+        --color-background-tertiary: #eff3f8;
+        --color-background-info: #edf5ff;
+        --color-background-warning: #fff6e5;
+        --color-background-success: #e6f7ef;
+        --color-background-danger: #fff1f0;
+        --color-text-primary: #1e2d41;
+        --color-text-secondary: #55677d;
+        --color-text-tertiary: #748499;
+        --color-text-info: #285f9f;
+        --color-text-warning: #a3610b;
+        --color-text-success: #177756;
+        --color-text-danger: #c33440;
+        --color-border-tertiary: #e4eaf1;
+        --color-border-secondary: #ced8e5;
+        --color-border-primary: #8ea6bf;
+        --border-radius-md: 6px;
+        --border-radius-lg: 10px;
+        --border-radius-xl: 14px;
+        --blue: #2e6096;
+        --white: var(--color-background-primary);
+        --bg: var(--color-background-secondary);
+        --ink: var(--color-text-primary);
+        --sub: var(--color-text-secondary);
+        --muted: var(--color-text-tertiary);
+        --line: var(--color-border-tertiary);
+        --edge: var(--color-border-secondary);
+        --red: var(--color-text-danger);
+        --green: var(--color-text-success);
+        --orange: var(--color-text-warning);
+        --pale: var(--color-background-info);
+        --radius: var(--border-radius-md);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 14px/1.5 var(--font-sans);
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        min-width: 0;
+      }
+      button,
+      select,
+      input:not([type='checkbox']),
+      .control {
+        background: var(--white);
+        border: 1px solid var(--edge);
+        border-radius: var(--radius);
+        min-height: 35px;
+        padding: 6px 11px;
+        font-size: 13px;
+      }
+      button,
+      select,
+      input[type='checkbox'],
+      summary {
+        cursor: pointer;
+      }
+      button,
+      .row,
+      .brand,
+      .tick,
+      .actions,
+      .pair,
+      .hstack {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      button {
+        justify-content: center;
+        white-space: nowrap;
+        font-weight: 500;
+        transition:
+          background 0.12s,
+          border-color 0.12s;
+      }
+      button:hover:not(:disabled) {
+        border-color: #94b1d2;
+        color: var(--blue);
+        background: #f5f9ff;
+      }
+      button:disabled,
+      input:disabled,
+      select:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+      input:disabled,
+      select:disabled {
+        background: var(--bg);
+        opacity: 1;
+        color: var(--muted);
+      }
+      button.primary {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: white;
+        font-weight: 600;
+        padding: 7px 15px;
+      }
+      button.primary:hover:not(:disabled) {
+        background: #234b79;
+        color: white;
+      }
+      button.danger {
+        background: var(--red);
+        border-color: var(--red);
+        color: white;
+      }
+      button.link,
+      button.text,
+      .nav button,
+      .osbtn {
+        min-height: 0;
+        padding: 0;
+        border: none;
+        background: none;
+        color: var(--color-text-info);
+      }
+      button.text {
+        color: var(--sub);
+      }
+      button.link:hover:not(:disabled),
+      button.text:hover:not(:disabled) {
+        text-decoration: underline;
+        background: none;
+      }
+      button.sm {
+        font-size: 12px;
+        padding: 3px 9px;
+        min-height: 28px;
+      }
+      input[type='checkbox'] {
+        width: 15px;
+        height: 15px;
+        vertical-align: middle;
+        accent-color: var(--blue);
+        margin: 0;
+        flex: none;
+      }
+      input::placeholder {
+        color: #8996a7;
+      }
+      input:focus,
+      select:focus,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid #a4c8f5;
+        outline-offset: 1px;
+      }
+      input.bad {
+        border-color: var(--red);
+        outline-color: #fcc5c8;
+      }
+      svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        vertical-align: middle;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 23px;
+        font-weight: 670;
+        letter-spacing: -0.5px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      h3 {
+        font-size: 14px;
+      }
+      small,
+      .small,
+      .hint,
+      .meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .hint,
+      .meta {
+        display: block;
+        margin-top: 3px;
+      }
+      .meta {
+        font-size: 11.5px;
+        line-height: 1.4;
+      }
+      .muted {
+        color: var(--sub);
+      }
+      .red,
+      .err {
+        color: var(--red);
+      }
+      .green {
+        color: var(--green);
+      }
+      .orange {
+        color: var(--orange);
+      }
+      .blue {
+        color: var(--blue);
+      }
+      .bold {
+        font-weight: 600;
+      }
+      .push {
+        margin-left: auto;
+      }
+      .nowrap,
+      .tick {
+        white-space: nowrap;
+      }
+      .tick {
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .actions,
+      .row,
+      .pair,
+      .hstack {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .pair {
+        justify-content: space-between;
+      }
+      .wrap {
+        overflow-wrap: anywhere;
+      }
+      .num {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .hidden,
+      [hidden],
+      :empty.err {
+        display: none !important;
+      }
+      .app {
+        margin: auto;
+        padding: 0;
+        max-width: none;
+      }
+      .shell {
+        width: 100%;
+        max-width: 1740px;
+        margin: auto;
+        padding: 0 clamp(16px, 2.25vw, 40px);
+      }
+      .top {
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        min-height: 62px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+      .brand {
+        font-size: 21px;
+        font-weight: 720;
+        letter-spacing: -0.55px;
+        gap: 9px;
+      }
+      .logo {
+        border-radius: 8px;
+        background: var(--blue);
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        color: white;
+        font: bold italic 23px Arial;
+      }
+      .nav {
+        display: flex;
+        align-self: stretch;
+        gap: clamp(15px, 2vw, 35px);
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      .nav button {
+        border-radius: 0;
+        color: var(--sub);
+        font-size: 14px;
+        padding: 0 2px;
+        border-bottom: 3px solid transparent;
+        border-top: 3px solid transparent;
+      }
+      .nav button[aria-selected='true'] {
+        border-bottom-color: var(--blue);
+        color: var(--blue);
+        font-weight: 650;
+      }
+      .tag,
+      .status,
+      .osIcon,
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        border-radius: 5px;
+        padding: 3px 8px;
+        white-space: nowrap;
+        background: var(--color-background-tertiary);
+        color: var(--sub);
+      }
+      .tag,
+      .status.wait {
+        background: var(--color-background-warning);
+        color: var(--orange);
+      }
+      .status.ok {
+        background: var(--color-background-success);
+        color: var(--green);
+      }
+      .dot:before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 100%;
+        background: currentColor;
+        display: inline-block;
+      }
+      .intro {
+        padding: 20px 0 16px;
+      }
+      .intro .row {
+        gap: 14px;
+      }
+      .clock {
+        padding-left: 15px;
+        border-left: 1px solid var(--edge);
+      }
+      .tools {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--border-radius-lg);
+        padding: 13px 15px;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .search {
+        position: relative;
+        flex: 1 1 190px;
+        min-width: 155px;
+      }
+      .search svg {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+      .search input[type='search'] {
+        padding-left: 33px;
+        width: 100%;
+      }
+      .tools .appsel {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .appsel select {
+        color: var(--ink);
+        font-weight: 550;
+      }
+      .tools .tick {
+        margin: 0 6px;
+      }
+      .divider {
+        height: 20px;
+        width: 1px;
+        background: var(--line);
+      }
+      .tools select {
+        max-width: 215px;
+      }
+      .tools .link {
+        font-size: 12px;
+      }
+      .tools .filter {
+        min-width: 108px;
+        justify-content: space-between;
+      }
+      .os {
+        border-radius: var(--border-radius-lg);
+        background: var(--white);
+        border: 1px solid #dce4ed;
+        margin-bottom: 18px;
+        overflow: hidden;
+      }
+      .oshead {
+        padding: 13px 17px;
+        gap: 12px;
+      }
+      .osbtn {
+        font-size: 16px;
+        font-weight: 650;
+        color: var(--ink);
+        gap: 9px;
+      }
+      .osIcon {
+        background: #e7f7ee;
+        color: #24865c;
+        border-radius: 7px;
+        padding: 5px;
+      }
+      .osIcon.ios {
+        background: var(--color-background-tertiary);
+        color: #28374b;
+      }
+      .osIcon svg {
+        width: 18px;
+        height: 18px;
+      }
+      .oshead .row,
+      .summary {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .summary {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .summary b,
+      .oshead b {
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 630;
+      }
+      .summary .money {
+        font-size: 15px;
+        margin-left: 5px;
+      }
+      .summary .delta {
+        font-size: 12px;
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: var(--bg);
+      }
+      .delta.red {
+        background: var(--color-background-danger);
+      }
+      .delta.green {
+        background: var(--color-background-success);
+      }
+      .scroll {
+        width: 100%;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #c5d2e1 transparent;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+      }
+      .os .scroll {
+        border: 0;
+        border-radius: 0;
+        max-height: clamp(335px, 48vh, 610px);
+      }
+      table {
+        width: 100%;
+        border-spacing: 0;
+        border-collapse: separate;
+        font-size: 13px;
+        text-align: left;
+      }
+      th,
+      td {
+        padding: 10px 13px;
+        vertical-align: middle;
+        line-height: 1.42;
+      }
+      th {
+        background: var(--color-background-tertiary);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--sub);
+        white-space: nowrap;
+      }
+      td {
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      tr:hover {
+        background: #f9fbfe;
+      }
+      .camps {
+        table-layout: fixed;
+        min-width: 1050px;
+      }
+      .camps td,
+      .camps th {
+        padding: 9px 8px;
+      }
+      .camps th:first-child,
+      .camps td:first-child {
+        text-align: center;
+        width: 40px;
+        padding-left: 14px;
+      }
+      .camps td {
+        height: 60px;
+      }
+      .camps .name {
+        font-weight: 540;
+        font-size: 13px;
+      }
+      .camps th:nth-child(2) {
+        width: 59px;
+      }
+      .camps th:nth-child(4) {
+        width: 7%;
+      }
+      .camps th:nth-child(5) {
+        width: 8%;
+      }
+      .camps th:nth-child(6) {
+        width: 10%;
+      }
+      .camps th:nth-child(7) {
+        width: 17%;
+      }
+      .camps th:nth-child(8) {
+        width: 14%;
+      }
+      .camps th:nth-child(9) {
+        width: 146px;
+      }
+      .sw {
+        background: #b4c1d1;
+        display: flex;
+        align-items: center;
+        border: none;
+        border-radius: 25px;
+        width: 34px;
+        min-height: 20px;
+        height: 20px;
+        padding: 2px;
+        box-sizing: border-box;
+      }
+      .sw:after {
+        content: '';
+        width: 16px;
+        height: 16px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 1px 3px #09254436;
+        transition: transform 0.15s;
+      }
+      .sw.on {
+        background: #308466;
+      }
+      .sw.on:after {
+        transform: translateX(14px);
+      }
+      button.sw:hover:not(:disabled) {
+        background: #95a9bf;
+      }
+      button.sw.on:hover:not(:disabled) {
+        background: #246e54;
+      }
+      .checkline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .checkline > .link {
+        font-size: 12px;
+        background: var(--pale);
+        padding: 3px 7px;
+        border-radius: 4px;
+      }
+      .state {
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .state.idle {
+        color: var(--muted);
+      }
+      .state.fail,
+      .state.diff {
+        color: var(--red);
+      }
+      .state.draft,
+      .state.sending {
+        color: #266acc;
+      }
+      .state.pending {
+        color: #bb6406;
+      }
+      .state.warn {
+        color: #926500;
+        background: #fff4bc;
+        border-radius: 4px;
+        padding: 2px 4px;
+      }
+      .state.ok {
+        color: var(--green);
+      }
+      .spinner {
+        width: 12px;
+        height: 12px;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .editcell {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .usd {
+        position: relative;
+        display: inline-block;
+        width: 105px;
+        max-width: 100%;
+        flex-shrink: 0;
+      }
+      .usd span {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+      .usd input[type='text'] {
+        width: 100%;
+        padding: 4px 9px 4px 21px;
+        min-height: 32px;
+        text-align: right;
+        font-weight: 520;
+      }
+      .adjust {
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .err {
+        font-size: 12px;
+        margin-top: 5px;
+        line-height: 1.5;
+      }
+      .changed {
+        background: #f0f6ff;
+      }
+      .changed:hover {
+        background: #eaf3ff;
+      }
+      .changed td:first-child {
+        box-shadow: inset 3px 0 #4686cb;
+      }
+      .chosen:not(.changed) {
+        background: #f5f9ff;
+      }
+      .money {
+        font-weight: 560;
+      }
+      .camps .links {
+        gap: 13px;
+        white-space: nowrap;
+      }
+      .links button {
+        font-size: 13px;
+      }
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 40px 12px !important;
+      }
+      .bottom {
+        padding: 0 0 26px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      #dock:not(:empty) {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        box-shadow: 0 -4px 20px #21477312;
+        border-top: 1px solid var(--edge);
+        z-index: 8;
+        padding: 13px 0 calc(13px + env(safe-area-inset-bottom));
+      }
+      #dock .summary {
+        gap: 13px;
+      }
+      body:has(#dock:not(:empty)) .bottom {
+        padding-bottom: 150px;
+      }
+      .toast {
+        position: fixed;
+        z-index: 15;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 18px;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px #253a5526;
+        background: #213954;
+        color: white;
+        font-size: 13px;
+        max-width: 96vw;
+        width: max-content;
+        pointer-events: none;
+      }
+      .toast:empty,
+      dialog:not([open]) {
+        display: none;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      dialog {
+        color: var(--ink);
+        border: none;
+        border-radius: var(--border-radius-xl);
+        width: 516px;
+        max-width: 96vw;
+        padding: 0;
+        box-shadow: 0 14px 72px #16294030;
+        max-height: 91dvh;
+        background: var(--white);
+      }
+      dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      dialog::backdrop {
+        background: #17293f63;
+      }
+      dialog.wide {
+        width: 925px;
+      }
+      dialog.drawer {
+        width: 580px;
+        margin: 0 0 0 auto;
+        height: 100dvh;
+        max-height: none;
+        max-width: 100vw;
+        border-radius: 12px 0 0 12px;
+      }
+      .dh,
+      .df {
+        padding: 16px 22px;
+        flex: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .df {
+        border-bottom: 0;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      .dc {
+        padding: 18px 22px;
+        overflow: auto;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+        min-height: 60px;
+      }
+      .dc .scroll {
+        max-height: 48vh;
+      }
+      .dc .err:empty {
+        display: none;
+      }
+      .dc .err {
+        background: var(--color-background-danger);
+        padding: 10px;
+        border-radius: 6px;
+      }
+      .dc small {
+        display: block;
+      }
+      .dc p {
+        margin-bottom: 12px;
+      }
+      .dc h3 {
+        margin: 18px 0 10px;
+      }
+      .dc h3:first-child {
+        margin-top: 0;
+      }
+      .notice {
+        padding: 10px 12px;
+        background: var(--pale);
+        color: var(--blue);
+        border-radius: 7px;
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+      .notice.warn {
+        color: var(--orange);
+        background: var(--color-background-warning);
+      }
+      .fields,
+      .choices,
+      .gallery,
+      .calendar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+      .fields > *,
+      .field {
+        min-width: 0;
+        display: grid;
+        align-content: start;
+        gap: 5px;
+        color: var(--sub);
+      }
+      .field input,
+      .field select {
+        display: block;
+        width: 100%;
+        color: var(--ink);
+      }
+      .field input:disabled,
+      .field select:disabled {
+        color: var(--muted);
+        background: var(--bg);
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      .choices {
+        gap: 7px;
+        max-height: 230px;
+        overflow: auto;
+      }
+      .choices.geo {
+        grid-template-columns: repeat(auto-fill, minmax(63px, 1fr));
+      }
+      .choices.one {
+        grid-template-columns: 1fr;
+      }
+      .choices .tick {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 8px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .choices .tick:has(:checked) {
+        border-color: #b8d2ed;
+        background: var(--pale);
+        color: var(--blue);
+      }
+      .details {
+        display: grid;
+        grid-template-columns: minmax(90px, 28%) 1fr;
+        gap: 8px 10px;
+        margin: 0 0 14px;
+        background: var(--bg);
+        padding: 13px;
+        border-radius: 7px;
+      }
+      .details dt {
+        color: var(--sub);
+      }
+      .details dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .dc td,
+      .dc th {
+        font-size: 12.5px;
+        padding: 10px;
+      }
+      .dc td {
+        max-width: 240px;
+      }
+      .dc button.text {
+        padding: 4px;
+      }
+      .seg {
+        display: flex;
+        border: 1px solid var(--edge);
+        background: var(--white);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .seg button {
+        border: 0;
+        min-height: 33px;
+        border-radius: 0;
+        color: var(--sub);
+      }
+      .seg .active {
+        color: var(--blue);
+        font-weight: 600;
+        background: var(--pale);
+      }
+      .generic {
+        min-width: 740px;
+      }
+      .generic td {
+        max-width: 245px;
+      }
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr));
+        gap: 16px;
+      }
+      .tile {
+        padding: 13px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        overflow: hidden;
+      }
+      .tile .actions {
+        margin-top: auto;
+      }
+      .thumb,
+      .thumb:hover,
+      .media {
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+        background: #e8edf4;
+        border: none;
+        width: 64px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 6px;
+      }
+      .thumb img,
+      .media img,
+      .media video {
+        height: 100%;
+        width: 100%;
+        object-fit: contain;
+        min-height: 0;
+      }
+      .tile .thumb {
+        width: 100%;
+        height: 158px;
+      }
+      .thumb b {
+        position: absolute;
+        color: white;
+        background: #19304799;
+        width: 27px;
+        height: 27px;
+        padding: 4px 0 0 2px;
+        border-radius: 50%;
+      }
+      .media {
+        width: 100%;
+        height: 36vh;
+        background: #162334;
+        margin-bottom: 14px;
+      }
+      .uploadSlot {position:relative;display:inline-flex;cursor:not-allowed;border-radius:6px}
+      .uploadSlot button:disabled{pointer-events:none;color:#8995a5;background:#eef1f5;border-color:#dce2eb;opacity:1}
+      .uploadSlot [role=tooltip]{display:none;position:absolute;right:0;top:calc(100% + 7px);z-index:12;border-radius:6px;background:#24374e;color:white;padding:8px 12px;font-size:12px;width:max-content;max-width:86vw;box-shadow:0 4px 12px #16335724}
+      .uploadSlot:hover [role=tooltip],.uploadSlot:focus [role=tooltip]{display:block}
+      @media(max-width:700px){.uploadSlot [role=tooltip]{right:auto;left:0;max-width:52vw}}
+      .refStrip{font-size:12px;color:var(--sub);margin:-5px 2px 12px}
+      .refStrip select{min-height:30px;padding:3px 8px;font-size:12px}
+      .camps .name{line-height:1.45;word-break:normal}
+      progress {
+        width: 100%;
+        accent-color: var(--blue);
+      }
+      .calendar {
+        grid-template-columns: repeat(7, minmax(118px, 1fr));
+        gap: 1px;
+        background: var(--line);
+        min-width: 840px;
+      }
+      .day {
+        padding: 8px;
+        background: var(--white);
+        min-height: 100px;
+        font-size: 12px;
+      }
+      .day.today {
+        box-shadow: inset 0 0 0 2px #83aedc;
+      }
+      .day.other {
+        background: var(--bg);
+        color: var(--muted);
+      }
+      .day button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        padding: 5px;
+        font-size: 12px;
+        margin-top: 5px;
+        background: var(--pale);
+        border: none;
+        color: var(--blue);
+      }
+      .day button.done {
+        background: var(--color-background-success);
+        color: var(--green);
+      }
+      .day button.stopped {
+        background: var(--bg);
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+      .day button.failed {
+        background: var(--color-background-danger);
+        color: var(--red);
+      }
+      .weekday {
+        text-align: center;
+        padding: 9px;
+        color: var(--sub);
+        background: var(--color-background-tertiary);
+        font-size: 12px;
+      }
+      .gap {
+        margin: 13px 0;
+      }
+      .onlySmall {
+        display: none;
+      }
+      @media (max-width: 1200px) {
+        .tools {
+          gap: 8px;
+          padding: 11px;
+        }
+        .tools select,
+        .tools button {
+          padding-left: 7px;
+          padding-right: 7px;
+        }
+        .camps th:nth-child(9) {
+          width: 133px;
+        }
+        .camps .links {
+          gap: 10px;
+        }
+        .summary {
+          gap: 10px;
+        }
+        .camps th:nth-child(7) {
+          width: 17.5%;
+        }
+        .usd {
+          width: 96px;
+        }
+        .bar {
+          gap: 18px;
+        }
+        .intro .row {
+          gap: 10px;
+        }
+      }
+      @media (max-width: 1000px) {
+        .bar {
+          flex-wrap: wrap;
+          padding-top: 12px;
+          gap: 6px;
+        }
+        .nav {
+          order: 3;
+          width: 100%;
+          height: 46px;
+          gap: 24px;
+        }
+        .intro {
+          align-items: flex-start;
+        }
+        .intro > .row {
+          flex: 1 1 350px;
+        }
+        .intro .clock {
+          border: none;
+          padding: 0;
+        }
+        .tools .search {
+          flex-basis: 65%;
+        }
+        .tools .divider {
+          display: none;
+        }
+        .onlySmall {
+          display: block;
+        }
+        .oshead {
+          padding: 12px;
+        }
+        .oshead .summary {
+          width: 100%;
+          font-size: 12px;
+        }
+        .os .scroll {
+          max-height: 55vh;
+        }
+        .camps {
+          min-width: 1060px;
+        }
+        .dc .scroll table {
+          min-width: 550px;
+        }
+        .tools select {
+          max-width: 100%;
+        }
+        .bottom {
+          padding-bottom: 30px;
+        }
+        #dock .actions {
+          margin-left: auto;
+        }
+      }
+      @media (max-width: 700px) {
+        .shell {
+          padding-left: 11px;
+          padding-right: 11px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .logo {
+          width: 28px;
+          height: 28px;
+          font-size: 20px;
+        }
+        .nav {
+          gap: 19px;
+        }
+        .nav button {
+          font-size: 13px;
+        }
+        .bar .actions {
+          gap: 7px;
+        }
+        .bar .text {
+          font-size: 12px;
+        }
+        .tag {
+          font-size: 11px;
+          padding: 3px 6px;
+        }
+        .bar .divider,
+        .bar .text svg {
+          display: none;
+        }
+        .intro {
+          padding: 14px 0 11px;
+        }
+        .intro .row {
+          gap: 6px;
+        }
+        .intro .clock {
+          order: 4;
+          width: 100%;
+        }
+        .clock button {
+          font-size: 12px;
+        }
+        .intro > .actions {
+          width: 100%;
+          justify-content: flex-end;
+          gap: 7px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        .tools .search {
+          flex-basis: 100%;
+          order: -1;
+        }
+        .tools .appsel,
+        .tools > select,
+        .tools > .filter {
+          flex: 1 1 43%;
+          min-width: 0;
+        }
+        .appsel select {
+          width: 100%;
+        }
+        .tools .tick {
+          margin: 0;
+        }
+        .oshead .summary {
+          gap: 7px;
+        }
+        .summary .money {
+          font-size: 13px;
+          margin: 0;
+        }
+        .summary .divider {
+          display: none;
+        }
+        .oshead .row {
+          gap: 7px;
+        }
+        .oshead {
+          gap: 7px;
+        }
+        .osbtn {
+          gap: 5px;
+        }
+        .dc,
+        .dh,
+        .df {
+          padding: 14px;
+        }
+        .dc {
+          font-size: 13px;
+        }
+        .fields,
+        .choices {
+          gap: 9px;
+        }
+        .choices:not(.geo) {
+          grid-template-columns: 1fr;
+        }
+        .df {
+          gap: 7px;
+        }
+        .df button,
+        #dock button {
+          padding: 6px 8px;
+          font-size: 12px;
+        }
+        #dock .actions {
+          gap: 5px;
+          margin: auto;
+          justify-content: center;
+        }
+        #dock .summary {
+          font-size: 12px;
+          gap: 6px;
+        }
+        #dock .pair {
+          gap: 6px;
+        }
+        .bottom {
+          font-size: 11px;
+        }
+        body:has(#dock:not(:empty)) .bottom {
+          padding-bottom: 240px;
+        }
+        .generic {
+          min-width: 760px;
+        }
+        .dc .scroll {
+          max-height: 44vh;
+        }
+      }
+      @media (max-width: 410px) {
+        .fields {
+          grid-template-columns: 1fr;
+        }
+        .bar .tag {
+          display: none;
+        }
+        .intro .clock button {
+          white-space: normal;
+        }
+        .oshead .row {
+          flex-wrap: wrap;
+        }
+        .shell {
+          padding-left: 8px;
+          padding-right: 8px;
+        }
+        .tools .tick {
+          font-size: 12px;
+        }
+      }
+      @media (pointer: coarse) {
+        button:not(.sw),
+        select,
+        input:not([type='checkbox']),
+        .tick,
+        .seg button,
+        .checkline > .link,
+        .usd input[type='text'] {
+          min-height: 44px;
+        }
+        .sw {
+          position: relative;
+        }
+        .sw:before {
+          content: '';
+          position: absolute;
+          inset: -11px -4px;
+        }
+        .nav {
+          height: 48px;
+        }
+      }
+      button.sw {
+        justify-content: flex-start;
+        flex-shrink: 0;
+      }
+      .camps th:nth-child(7),
+      .camps td:nth-child(7) {
+        padding-left: clamp(12px, 1.55vw, 29px);
+      }
+      .camps .editcell {
+        flex-wrap: wrap;
+        row-gap: 2px;
+      }
+      .camps .checkline {
+        column-gap: 7px;
+      }
+      .camps .checkline .state {
+        font-size: 11.8px;
+      }
+      .camps input[data-budget]:focus {
+        background: var(--white);
+      }
+      .camps tr:focus-within {
+        background: #f0f6ff;
+      }
+      .camps .err {
+        overflow-wrap: anywhere;
+      }
+      .camps td:nth-child(3) .meta {
+        letter-spacing: 0.25px;
+      }
+      .dc .scroll tr td:first-child {
+        max-width: 250px;
+      }
+      .scroll {
+        scroll-padding-top: 52px;
+      }
+      @media (max-width: 1200px) {
+        .camps th:nth-child(7),
+        .camps td:nth-child(7) {
+          padding-left: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body data-um-id="um-body" data-um-editable="style resize" data-um-style="background spacing border size layout">
+    <main class="app cowork-responsive-root" data-um-id="um-main" data-um-editable="style resize children" data-um-style="background spacing border size layout" data-um-children="static">
+      <header class="top cowork-responsive-header" data-um-id="um-header" data-um-editable="style resize children" data-um-style="background spacing border size layout" data-um-children="static"><div class="shell bar" data-um-id="um-container" data-um-editable="style resize children" data-um-style="background spacing border size layout" data-um-children="static">
+          <div class="brand" data-um-id="um-container-1" data-um-editable="style move resize remove duplicate children" data-um-style="background spacing border size layout" data-um-children="static"><span class="logo" data-um-id="um-text" data-um-editable="text style" data-um-style="typography color alignment">L</span>Liftoff</div>
+          <nav id="nav" class="nav cowork-responsive-tabs" role="tablist" aria-label="投放管理" data-um-id="nav" data-um-runtime="locked"></nav>
+          <div class="actions push" data-um-id="um-container-2" data-um-editable="style resize children" data-um-style="background spacing border size layout" data-um-children="static"><span class="tag" data-um-id="um-text-1" data-um-editable="text style" data-um-style="typography color alignment">公开演示</span><span class="divider" data-um-id="um-text-2" data-um-editable="text style" data-um-style="typography color alignment"></span><div class="actions" id="settings" data-um-id="settings" data-um-runtime="locked"></div></div> </div></header>
+      <div class="shell" data-um-id="um-container-3" data-um-editable="style resize children" data-um-style="background spacing border size layout" data-um-children="static">
+        <div id="intro" class="intro pair cowork-responsive-header" data-um-id="intro" data-um-runtime="locked"></div>
+        <div id="tools" class="tools cowork-responsive-toolbar" data-um-id="tools" data-um-runtime="locked"></div>
+        <section id="panel" class="cowork-responsive-section cowork-responsive-tab-panel" role="tabpanel" data-um-id="panel" data-um-runtime="locked"></section>
+        <footer class="bottom pair" data-um-id="um-footer" data-um-editable="style resize children" data-um-style="background spacing border size layout" data-um-children="static"><span data-um-id="um-text-3" data-um-editable="text style" data-um-style="typography color alignment">全部为虚构数据，所有操作仅在本地模拟。金额单位：USD</span><span id="storage" data-um-id="storage" data-um-runtime="locked"></span></footer>
+      </div>
+      <div id="dock" data-um-id="dock" data-um-runtime="locked"></div>
+      <dialog id="modal" aria-labelledby="modalTitle" data-um-id="modal" data-um-runtime="locked"></dialog>
+      <div class="toast" role="status" id="toast" data-um-id="toast" data-um-runtime="locked"></div>
+    </main>
+    <script data-um-runtime-script="app">
+      (() => {
+        'use strict';
+        // Local domain model. Dates are wall time in the mock account (Asia/Shanghai, UTC+8).
+        const $ = (id) => document.getElementById(id),
+          modal = $('modal'),
+          host = $('panel'),
+          key = 'liftoff.public.v40',
+          apps = ['Nova Live', 'Echo Play', 'Luna Chat'],
+          systems = ['Android', 'iOS'],
+          goals = ['CPI', 'CPA', 'ROAS D7', 'ROAS D28'],
+          countries = 'TW JP SA US HK SG AE ID TH KR PH VN CA BR AU DE GB MX FR ES IN DZ EG IQ JO KW LB NG OM QA TR'.split(' '),
+          langs = ['en', 'zh-tw', 'ja', 'ar', 'id', 'th', 'ms', 'ko', 'vi', 'es', 'fr', 'pt-br'],
+          zone = 'UTC+8',
+          day = 86400000;
+        const pad = (n, w = 2) => String(n).padStart(w, '0'),
+          iso = (ms) => new Date(ms).toISOString().slice(0, 16),
+          dateOf = (ms) => iso(ms).slice(0, 10),
+          wall = (t) => Date.parse(t + 'Z'),
+          cash = (n) => (Number.isFinite(n) ? '$' + n.toLocaleString('en-US') : '—'),
+          status = (v) => (v ? '开启' : '暂停'),
+          eq = (a, b) => JSON.stringify(a) === JSON.stringify(b),
+          copy = (x) => JSON.parse(JSON.stringify(x)),
+          uniq = (a) => [...new Set(a)],
+          delay = (n) => new Promise((r) => setTimeout(r, n)),
+          goalsFor = (os, type) => (type === 'RE' ? ['CPA', 'ROAS D7'] : goals.slice(0, os === 'iOS' ? 4 : 3)),
+          events = (app, os, type) =>
+            ['purchase', type === 'UA' ? 'registration' : 'return_pay', 'subscribe'].map((name, i) => ({
+              id: `E${apps.indexOf(app) + 1}${systems.indexOf(os)}${type}${i + 1}`,
+              name,
+              ready: i < 2,
+            }));
+        const fields = {
+            budget: '日预算',
+            on: '状态',
+            goal: '优化目标',
+            value: 'Goal Value',
+            event: 'CPA 事件',
+            geo: '国家',
+            cr: 'Creative',
+          },
+          scenarios = {
+            normal: '正常提交',
+            fail: '提交失败',
+            delay: '延迟生效',
+            diff: '回查不一致',
+            warn: '查询失败',
+          },
+          labels = {
+            idle: '未修改',
+            draft: '待保存',
+            sending: '提交中',
+            pending: '待核验',
+            ok: '✓ 核验成功',
+            diff: '✕ 不一致',
+            fail: '提交失败',
+            warn: '⚠ 查询失败',
+          },
+          tabs = ['Campaign 管理', '素材管理', '预算计划', '人群管理', '操作记录'];
+        // Snapshot: Sheet1 rows 4–33, grouped by the exported plan identifier, not by country.
+        const referenceRows = [{"id": "DEMO-701", "name": "Nova-UA-JP-iOS-Sample-001-CPI", "os": "iOS", "history": [["JP", 790.0, 410]]}, {"id": "DEMO-702", "name": "Nova-UA-AU-Android-Sample-002-CPI", "os": "Android", "history": [["AU", 927.25, 469]]}, {"id": "DEMO-703", "name": "Nova-UA-DE-Android-Sample-003-CPI", "os": "Android", "history": [["DE", 1064.5, 528]]}, {"id": "DEMO-704", "name": "Nova-UA-TH-iOS-Sample-004-CPI", "os": "iOS", "history": [["TH", 1201.75, 587]]}, {"id": "DEMO-705", "name": "Nova-UA-KR-Android-Sample-005-CPI", "os": "Android", "history": [["KR", 1339.0, 646]]}, {"id": "DEMO-706", "name": "Nova-UA-US-Android-Sample-006-CPI", "os": "Android", "history": [["US", 1476.25, 705]]}, {"id": "DEMO-707", "name": "Nova-UA-MX-iOS-Sample-007-CPI", "os": "iOS", "history": [["MX", 1613.5, 764]]}, {"id": "DEMO-708", "name": "Nova-UA-FR-Android-Sample-008-CPI", "os": "Android", "history": [["FR", 1750.75, 823]]}, {"id": "DEMO-709", "name": "Nova-UA-GB-Android-Sample-009-CPI", "os": "Android", "history": [["GB", 1888.0, 882]]}, {"id": "DEMO-710", "name": "Nova-UA-TW-iOS-Sample-010-CPI", "os": "iOS", "history": [["TW", 2025.25, 941]]}, {"id": "DEMO-711", "name": "Nova-UA-SG-Android-Sample-011-CPI", "os": "Android", "history": [["SG", 2162.5, 1000]]}, {"id": "DEMO-712", "name": "Nova-UA-CA-Android-Sample-012-CPI", "os": "Android", "history": [["CA", 2299.75, 1059]]}, {"id": "DEMO-713", "name": "Nova-UA-BR-iOS-Sample-013-CPI", "os": "iOS", "history": [["BR", 2437.0, 1118]]}, {"id": "DEMO-714", "name": "Nova-UA-PH-Android-Sample-014-CPI", "os": "Android", "history": [["PH", 2574.25, 1177]]}, {"id": "DEMO-715", "name": "Nova-UA-ES-Android-Sample-015-CPI", "os": "Android", "history": [["ES", 2711.5, 1236]]}, {"id": "DEMO-716", "name": "Nova-UA-VN-iOS-Sample-016-CPI", "os": "iOS", "history": [["VN", 2848.75, 1295]]}];
+        function seed() {
+          const time = dateOf(Date.now() + 8 * 3600000) + 'T09:30',
+            t = wall(time);
+          const x = {
+            time,
+            rules: { min: 500, pct: 50, count: 6, hour: 12, days: 30, creative: true },
+            seq: 800,
+            rows: [],
+            aud: [],
+            assets: [],
+            creatives: [],
+            plans: [],
+            logs: [],
+            draft: {},
+            checks: {},
+            jobs: {},
+          };
+          for (let i = 0; i < 10; i++)
+            x.aud.push({
+              name:
+                ['付费用户 30D', '安装未付费 7D', '沉默用户 14D', '高活跃用户 7D', '历史安装用户'][i >> 1] +
+                ' · ' +
+                systems[i % 2],
+              id: 'AUD-' + (5060 + i),
+              platform: systems[i % 2],
+              source: ['AppsFlyer', 'Adjust', 'Branch'][i % 3],
+            });
+          apps.forEach((app, a) =>
+            systems.forEach((os, o) => {
+              const prefix = app.replaceAll(' ', '_'),
+                tag = o ? 'IOS' : 'AND',
+                id = '' + (a + 1) + o;
+              const assets = [],
+                cr = [];
+              for (let j = 0; j < 5; j++) {
+                const lang = langs[j],
+                  name = ['Live Night', '一起开播', 'Music Club', 'Live Chat', 'Meet Live'][j],
+                  video = j === 3;
+                const asset = {
+                  id: 'AST-' + id + j,
+                  app,
+                  os,
+                  lang,
+                  media: video ? '视频' : '图片',
+                  name: name + '_' + tag + '_' + lang + (video ? '.webm' : '.png'),
+                  art: j,
+                  ai: false,
+                };
+                x.assets.push(asset);
+                assets.push(asset.id);
+                const c = {
+                  id: 'CR-' + id + j,
+                  name: prefix + '_' + tag + '_' + lang + '_' + ['Night', 'Party', 'Music', 'Chat', 'Friends'][j],
+                  os,
+                  app,
+                  lang,
+                  asset: asset.id,
+                  type: video ? 'vast' : 'image',
+                  end: video ? assets[0] : '',
+                  slot: '320x480',
+                  on: j !== 4,
+                };
+                x.creatives.push(c);
+                cr.push(c.id);
+              }
+              for (let i = 0; i < (a ? 4 : 16); i++) {
+                const n = a * 100 + o * 16 + i + 1,
+                  geo = [
+                    'TW',
+                    'JP',
+                    'SA',
+                    'US',
+                    'HK',
+                    'SG',
+                    'MY',
+                    'AE',
+                    'ID',
+                    'TH',
+                    'CA',
+                    'KR',
+                    'VN',
+                    'BR',
+                    'PH',
+                    'AU',
+                  ][i].split(' '),
+                  type = [2, 5, 9, 13].includes(i) ? 'RE' : 'UA',
+                  goal = [
+                    'CPI',
+                    'ROAS D7',
+                    'CPA',
+                    o ? 'ROAS D28' : 'CPI',
+                    'CPA',
+                    'ROAS D7',
+                    'CPI',
+                    'CPA',
+                    'ROAS D7',
+                    'CPA',
+                    o ? 'ROAS D28' : 'CPA',
+                    'CPI',
+                    'CPA',
+                    'ROAS D7',
+                    'CPI',
+                    'ROAS D7',
+                  ][i],
+                  on = ![3, 6, 9, 12, 14].includes(i),
+                  budget =
+                    [1000, 2500, 1500, 3000, 800, 1800, 950, 2100, 750, 600, 5000, 1200, 500, 2400, 1650, 3200][
+                      i
+                    ] +
+                    o * 200;
+                x.rows.push({
+                  id: 'CP-' + (780000 + n),
+                  app,
+                  os,
+                  name: `${prefix}_${geo.join('-')}_${tag}_${type}_${goal.replace(' ', '_')}_${pad(n, 3)}`,
+                  geo,
+                  type,
+                  goal,
+                  value: goal.startsWith('ROAS') ? 35 : goal === 'CPA' ? 6.5 : 1.8,
+                  event: goal === 'CPA' ? events(app, os, type)[0].id : '',
+                  budget,
+                  on,
+                  paused: on ? null : t - (i === 12 ? 36 : 3) * day,
+                  cr: i === 14 ? [] : [cr[i % 4], cr[(i + 1) % 4]],
+                  top: i === 0 ? cr[0] : '',
+                  include: type === 'RE' ? [x.aud[o + 4].id] : [],
+                  exclude: [],
+                  url: 'https://tracker.example.invalid/' + id + '?campaign=' + n,
+                  edits: i === 15 ? Array.from({ length: 6 }, (_, k) => t - 3600000 * (k + 1)) : [],
+                });
+              }
+            }),
+          );
+          for (const [i, d, b] of [
+            [0, 1, 1200],
+            [1, 3, 2800],
+            [16, 1, 1400],
+            [0, 5, 1350],
+            [19, 6, 2600],
+          ])
+            x.plans.push({
+              id: 'P' + ++x.seq,
+              cid: x.rows[i].id,
+              date: dateOf(t + d * day),
+              budget: b,
+              state: '待执行',
+            });
+          // Initial reservations have corresponding audit entries, just like newly scheduled writes.
+          for (const [idx, p] of x.plans.entries()) {
+            const r = x.rows.find((v) => v.id === p.cid);
+            x.logs.unshift({
+              id: 'HIST-' + (idx + 1),
+              time: iso(t - day + idx * 60000).replace('T', ' '),
+              user: '演示同事',
+              app: r.app,
+              cid: r.id,
+              name: r.name,
+              type: '预约预算',
+              before: '未预约',
+              after: cash(p.budget),
+              result: '成功',
+              verify: '—',
+              note: p.date + ' 00:00 ' + zone + ' · 初始模拟计划',
+            });
+          }
+          const refs=referenceRows.map(({id,name,os,history},i)=>{
+            const goal=name.endsWith('roas-d7')?'ROAS D7':'CPI';
+            const base=x.rows.find(r=>r.app===apps[0]&&r.os===os&&r.goal===goal&&r.type==='UA'&&r.on);
+            return {...copy(base),id,name,history,geo:history.map(v=>v[0]),top:'',edits:[],budget:[1000,1500,2000,800,1200,750][i%6],url:'https://tracker.example.invalid/demo/'+i};
+          });
+          x.rows.unshift(...refs);
+          return x;
+        }
+        // Restricted previews may not have an origin. Never send state to a remote fallback.
+        function load() {
+          for (const area of ['sessionStorage','localStorage']) {
+            try {
+              const v = JSON.parse(window[area].getItem(key));
+              if (v?.rows) return v;
+            } catch {}
+          }
+          return seed();
+        }
+        let db = load();
+        const now = () => wall(db.time),
+          today = () => db.time.slice(0, 10),
+          stamp = () => db.time.replace('T', ' '),
+          row = (id) => db.rows.find((r) => r.id === id),
+          asset = (id) => db.assets.find((r) => r.id === id),
+          creative = (id) => db.creatives.find((r) => r.id === id),
+          draft = (r) => db.draft[r.id] || {},
+          target = (r) => ({ ...r, ...draft(r) }),
+          dirty = (r) => !!db.draft[r.id],
+          mode = (r) =>
+            !dirty(r)
+              ? db.checks[r.id]?.state || 'idle'
+              : db.draft[r.id] && !db.checks[r.id]?.rejected
+                ? 'draft'
+                : 'fail',
+          due = (r) =>
+            db.plans
+              .filter((p) => p.cid === r.id && p.state === '待执行')
+              .sort((a, b) => a.date.localeCompare(b.date)),
+          allowed = () => Number(db.time.slice(11, 13)) < db.rules.hour,
+          edits = (r) => r.edits.filter((t) => t > now() - day).length;
+        function persist() {
+          const note = $('storage'), data = JSON.stringify(db);
+          note.className = '';
+          try {
+            localStorage.setItem(key, data);
+            try { sessionStorage.removeItem(key); } catch {}
+            note.textContent = '已保存到本机 · LocalStorage';
+          } catch (cause) {
+            try {
+              sessionStorage.setItem(key, data);
+              note.textContent = '会话模式 · 本次修改保留到当前标签页关闭';
+            } catch {
+              note.textContent = '临时演示模式 · 刷新将清除修改，建议下载后用浏览器打开';
+              if (cause.name === 'QuotaExceededError' && window.top === window.self && db.logs.length > 5) {
+                note.textContent = '本机存储空间不足，最新修改仅在本页保留，请先导出操作记录';
+                note.className = 'orange';
+              }
+            }
+          }
+        }
+        function fmt(k, v) {
+          return k === 'budget'
+            ? cash(v)
+            : k === 'on'
+              ? status(v)
+              : Array.isArray(v)
+                ? v.join(', ') || '无'
+                : String(v ?? '') || '—';
+        }
+        function summary(obj) {
+          return (
+            Object.entries(obj)
+              .map(([k, v]) => (fields[k] || k) + '：' + fmt(k, v))
+              .join('；') || '—'
+          );
+        }
+        const pick = (r, keys) => Object.fromEntries(keys.map((k) => [k, r[k]]));
+        function log(
+          r,
+          type,
+          before,
+          after,
+          result = '成功',
+          verify = '—',
+          note = '',
+          user = 'Demo 优化师',
+          time = stamp(),
+        ) {
+          const entry = {
+            id: 'LOG-' + ++db.seq,
+            time,
+            user,
+            app: r?.app || '账户',
+            cid: r?.id || '',
+            name: r?.name || '—',
+            type,
+            before,
+            after,
+            result,
+            verify,
+            note,
+          };
+          db.logs.unshift(entry);
+          return entry;
+        }
+        function range(base) {
+          const s = db.rules;
+          return [
+            Math.max(s.min, Math.ceil((base * (100 - s.pct)) / 100)),
+            Math.floor((base * (100 + s.pct)) / 100),
+          ];
+        }
+        function capError(b, base) {
+          const [lo, hi] = base == null ? [db.rules.min, 100000] : range(base),
+            help = `允许 ${cash(lo)} – ${cash(hi)}`;
+          if (!Number.isSafeInteger(b)) return '请输入整数美元，' + help;
+          if (b < lo || b > hi)
+            return (
+              (b < db.rules.min
+                ? '低于最低日预算'
+                : base == null
+                  ? '超过新建上限'
+                  : `调整超过 ±${db.rules.pct}%`) +
+              '，' +
+              help
+            );
+          return '';
+        }
+        function goalError(os,type,g){
+          if(goalsFor(os,type).includes(g))return '';
+          return (type==='RE'?'RE 只支持 CPA 和 ROAS D7。':'')+(g==='ROAS D28'?'ROAS D28 仅适用于 iOS UA。':'')+'请更换目标，当前组合无法保存。';
+        }
+        function valid(r, p) {
+          const a = { ...r, ...p },
+            s = db.rules,
+            errors = [];
+          if ('budget' in p) {
+            const e = capError(p.budget, r.budget);
+            if (e) errors.push(e);
+            if (!allowed()) errors.push(`已过即时调整窗口（00:00–${pad(s.hour)}:00），可预约未来预算`);
+            if (edits(r) >= s.count) errors.push(`近 24 小时已调整 ${edits(r)} 次，上限 ${s.count} 次`);
+          }
+          if (p.on === true && !r.on) {
+            if (r.paused != null && now() - r.paused > s.days * day)
+              errors.push(`暂停超过 ${s.days} 天，无法直接开启，请联系客户经理`);
+            if (!Number.isSafeInteger(a.budget) || a.budget < s.min) errors.push(`开启需至少 ${cash(s.min)}`);
+            if (db.rows.filter((x) => x.on).length >= 100) errors.push('账户已开启 100 条 Campaign');
+          }
+          const active = a.cr.filter((id) => creative(id)?.on).length;
+          if ((p.on || 'cr' in p) && a.on && s.creative && !active)
+            errors.push('开启需关联至少一个有效且开启的 Creative');
+          if (active > 100) errors.push('开启的 Creative 不得超过 100 个');
+          if (!goalsFor(a.os, a.type).includes(a.goal)) errors.push(goalError(a.os,a.type,a.goal));
+          if (a.goal === 'CPA' && !events(r.app, r.os, r.type).some((x) => x.ready && x.id === a.event))
+            errors.push('请选择已就绪的 CPA 事件');
+          if (!a.geo.length) errors.push('至少选择一个国家');
+          return errors.join('；');
+        }
+        function sameField(a, b) {
+          return Array.isArray(a) && Array.isArray(b) ? eq([...a].sort(), [...b].sort()) : eq(a, b);
+        }
+        function stage(r, patch) {
+          const p = { ...draft(r), ...patch };
+          for (const k in p) if (sameField(r[k], p[k])) delete p[k];
+          if (Object.keys(p).length) db.draft[r.id] = p;
+          else {
+            delete db.draft[r.id];
+            delete saveScene[r.id];
+          }
+          if (db.checks[r.id]?.rejected) delete db.checks[r.id];
+          persist();
+        }
+        function commit(r, p, t = now()) {
+          if ('budget' in p && p.budget !== r.budget) r.edits.push(t);
+          if ('on' in p && p.on !== r.on) r.paused = p.on ? null : t;
+          Object.assign(r, copy(p));
+        }
+        // Mock service. A write receipt is not a read-back. Only read() is used for verification.
+        const API = {
+          flush() {
+            for (const [id, j] of Object.entries(db.jobs))
+              if (j.at <= Date.now()) {
+                commit(row(id), j.patch, j.time);
+                delete db.jobs[id];
+              }
+          },
+          async list() {
+            await delay(180);
+            this.flush();
+            persist();
+            return copy(db.rows);
+          },
+          async submit(id, patch, scene) {
+            await delay(260);
+            const r = row(id),
+              problem = valid(r, patch);
+            if (problem || scene === 'fail')
+              throw Error(problem || '模拟 503：服务暂不可用，草稿已保留，请单独重试');
+            if (scene === 'delay') db.jobs[id] = { at: Date.now() + 5000, time: now(), patch: copy(patch) };
+            else if (scene !== 'diff') commit(r, patch);
+            return { id, accepted: true };
+          },
+          async read(id) {
+            await delay(240);
+            this.flush();
+            const rec = db.checks[id];
+            if (rec?.unavailable) {
+              rec.unavailable = false;
+              throw Error('模拟查询超时，点击 Check 重新读取');
+            }
+            return copy(row(id));
+          },
+          create(data) {
+            const r = {
+              ...copy(data),
+              id: 'CP-' + (781000 + ++db.seq),
+              on: false,
+              paused: now(),
+              edits: [],
+              top: '',
+            };
+            db.rows.unshift(r);
+            log(
+              r,
+              '新建 Campaign',
+              '—',
+              summary(pick(r, ['budget', 'on', 'goal', 'value', 'event', 'geo', 'cr'])),
+              '成功',
+              '—',
+              `${r.os} · ${r.type} · ${r.url} · 包含 ${fmt('', r.include)} / 排除 ${fmt('', r.exclude)}`,
+            );
+            persist();
+            return r;
+          },
+          schedule(r, date, budget) {
+            let plan = due(r).find((p) => p.date === date),
+              before = plan ? cash(plan.budget) : '未预约';
+            if (plan) plan.budget = budget;
+            else db.plans.push({ id: 'P' + ++db.seq, cid: r.id, date, budget, state: '待执行' });
+            log(r, '预约预算', before, cash(budget), '成功', '—', date + ' 00:00 ' + zone);
+          },
+          cancel(p) {
+            p.state = '已取消';
+            log(row(p.cid), '取消预约', p.date + ' ' + cash(p.budget), '已取消');
+            persist();
+          },
+          advance(t, rules) {
+            const before = stamp();
+            this.flush();
+            db.time = t;
+            if (!eq(db.rules, rules)) log(null, '修改规则', rulesText(db.rules), rulesText(rules));
+            db.rules = rules;
+            if (before !== stamp()) log(null, '切换时间', before, stamp());
+            let n = 0;
+            for (const p of db.plans
+              .filter((p) => p.state === '待执行' && p.date <= today())
+              .sort((a, b) => a.date.localeCompare(b.date))) {
+              const r = row(p.cid),
+                e = capError(p.budget, r.budget),
+                old = cash(r.budget);
+              p.old = r.budget;
+              p.state = e ? '执行失败' : '已执行';
+              p.error = e;
+              if (!e) {
+                commit(r, { budget: p.budget }, wall(p.date + 'T00:00'));
+                if (db.checks[r.id]?.expected?.budget != null) delete db.checks[r.id];
+                if (dirty(r)) stage(r, {});
+              }
+              log(
+                r,
+                '预约执行',
+                old,
+                cash(p.budget),
+                e ? '失败' : '成功',
+                e ? '—' : '已生效',
+                e,
+                '计划任务',
+                p.date + ' 00:00',
+              );
+              n++;
+            }
+            persist();
+            return n;
+          },
+          setCreative(c, on) {
+            const links = linked(c),
+              reason = links.some((r) => r.top === c.id && !on)
+                ? '模拟最高消耗创意，无法暂停，请联系客户经理'
+                : links.some((r) => !on && !r.cr.some((k) => k !== c.id && creative(k).on))
+                  ? '这是关联 Campaign 唯一开启的创意，请先启用其他创意'
+                  : links.some((r) => on && r.cr.filter((k) => creative(k).on).length >= 100)
+                    ? '每条 Campaign 最多启用 100 个创意'
+                    : '';
+            for (const r of links.length ? links : [c])
+              log(r, '创意启停', status(c.on), status(on), reason ? '失败' : '成功', '—', c.name + ' ' + reason);
+            if (!reason) c.on = on;
+            persist();
+            return reason;
+          },
+          attach(c, rows) {
+            for (const r of rows) {
+              const remove = r.cr.includes(c.id),
+                newIds = remove ? r.cr.filter((id) => id !== c.id) : r.cr.concat(c.id),
+                problem = valid(r, { cr: newIds });
+              if (problem) return r.name + '：' + problem;
+              if ('cr' in draft(r) || db.jobs[r.id]) return r.name + '：请先处理待提交或延迟中的修改';
+            }
+            for (const r of rows) {
+              const remove = r.cr.includes(c.id),
+                old = fmt('', r.cr);
+              r.cr = remove ? r.cr.filter((k) => k !== c.id) : r.cr.concat(c.id);
+              log(r, remove ? '解除关联' : '关联创意', old, fmt('', r.cr), '成功', '—', c.name);
+              if (db.checks[r.id]?.expected?.cr) delete db.checks[r.id];
+            }
+            persist();
+            return '';
+          },
+          addCreative(c) {
+            c.id = 'CR-' + ++db.seq;
+            db.creatives.unshift(c);
+            log(
+              c,
+              '创建 Creative',
+              '—',
+              `${c.type} · ${c.asset} ${c.end} · ${c.slot} · ${status(c.on)}`,
+              '成功',
+              '—',
+              c.lang + ' ' + (c.title || '') + ' ' + (c.desc || ''),
+            );
+            persist();
+          },
+        };
+        function linked(c) {
+          return db.rows.filter((r) => r.cr.includes(c.id));
+        }
+        function rulesText(s) {
+          return `${cash(s.min)} 起 · ±${s.pct}% · ${s.count} 次/24h · 前 ${s.hour}h · 暂停 ${s.days} 天 · 创意检查${status(s.creative)}`;
+        }
+        async function check(id, auto = false) {
+          const r = row(id),
+            rec = db.checks[id],
+            withTarget = !!rec?.expected && !rec.rejected,
+            expected = withTarget
+              ? rec.expected
+              : pick(r, ['budget', 'on', 'goal', 'value', 'event', 'geo', 'cr']),
+            c = withTarget ? rec : { expected };
+          try {
+            const actual = await API.read(id);
+            c.actual = pick(actual, Object.keys(expected));
+            c.state = db.jobs[id] ? 'pending' : eq(c.actual, expected) ? 'ok' : 'diff';
+            c.reason =
+              c.state === 'pending'
+                ? '正在延迟生效，提交 5 秒后请再 Check'
+                : c.state === 'diff'
+                  ? '配置与提交目标不同，可重新提交或接受实际值'
+                  : '';
+          } catch (e) {
+            c.reason = e.message;
+            c.actual = null;
+            c.state = 'warn';
+          }
+          c.time = stamp();
+          if (!rec?.rejected) db.checks[id] = c;
+          const result = c.state === 'warn' ? '失败' : '成功',
+            v = labels[c.state];
+          if (c.logId) {
+            const l = db.logs.find((l) => l.id === c.logId);
+            if (l) {
+              l.verify = v;
+              l.note =
+                '目标 ' +
+                summary(expected) +
+                ' / 实际 ' +
+                (c.actual ? summary(c.actual) : '未读取') +
+                ' · ' +
+                c.time +
+                ' ' +
+                c.reason;
+            }
+          }
+          log(
+            r,
+            auto ? '自动核验' : '手动核验',
+            summary(expected),
+            c.actual ? summary(c.actual) : '未读取',
+            result,
+            v,
+            (withTarget ? '对比已提交目标' : '回查当前配置，不提交草稿') + ' · ' + c.reason,
+          );
+          persist();
+          return c;
+        }
+        async function saveOne(r, p, scene) {
+          const before = summary(pick(r, Object.keys(p))),
+            after = summary(p),
+            type = Object.keys(p)
+              .map((k) => fields[k])
+              .join(' / ');
+          try {
+            await API.submit(r.id, p, scene);
+            const l = log(r, type, before, after, '成功', '待核验');
+            db.checks[r.id] = {
+              expected: p,
+              state: 'pending',
+              logId: l.id,
+              unavailable: scene === 'warn',
+              time: stamp(),
+              reason: '等待自动核验',
+            };
+            delete db.draft[r.id];
+          } catch (e) {
+            log(r, type, before, after, '失败', '—', e.message);
+            db.checks[r.id] = { state: 'fail', reason: e.message, time: stamp(), rejected: true, expected: p };
+          }
+          persist();
+          return db.checks[r.id];
+        }
+        // View helpers. No user-entered text becomes markup.
+        const esc = (x) =>
+          String(x ?? '').replace(
+            /[&<>"']/g,
+            (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch],
+          );
+        const icons = {
+          plus: 'M12 5v14M5 12h14',
+          clock: 'M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+          down: 'M6 9l6 6 6-6',
+          right: 'M9 6l6 6-6 6',
+          refresh: 'M21 4v6h-6M3 20v-6h6M20 9A8.5 8.5 0 0 0 5 7M4 15a8.5 8.5 0 0 0 15 2',
+          search: 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
+          x: 'M5 5l14 14M5 19L19 5',
+          settings:
+            'M3 6h6m5 0h7M3 17h11m5 0h2M14 6a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0M19 17a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0',
+          reset: 'M4 4v6h6M4.5 10a8.5 8.5 0 1 1 2 8',
+          upload: 'M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6',
+          download: 'M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5',
+          arrow: 'M4 12h16m-5-5 5 5-5 5',
+          list: 'M4 6h16M4 12h16M4 18h16',
+          grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+        };
+        const icon = (k) =>
+          `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+        function osIcon(o) {
+          return `<span class="osIcon ${o === 'iOS' ? 'ios' : ''}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${o === 'iOS' ? '<path d="M17 1c.1 3-2.3 5.3-4.9 5.3C12 3.7 14.4 1.2 17 1zm4 15.3c-.6 2.1-3 6.3-5.1 6.3-1.5 0-2.1-1-4-1s-2.5 1-4 1C5.2 22.6 2 16.4 2 12.4c0-3.8 2.4-6.5 5.6-6.5 1.7 0 3 1.2 4.3 1.2 1.2 0 2.9-1.3 4.8-1.3 1.8 0 3.5.8 4.3 2.1-3.8 2.3-3.5 6.5 0 8.4z"/>' : '<path fill-rule="evenodd" d="M1 17a11 11 0 0 1 22 0ZM7 12a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0m8 0a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 8 4 3m13 5 3-5"/>'}</svg></span>`;
+        }
+        const btn = (a, text, id = '', cls = '', extra = '') =>
+            `<button type="button" data-a="${a}" data-id="${esc(id)}" class="${cls}" ${extra}>${text}</button>`,
+          link = (a, t, id) => btn(a, t, id, 'link'),
+          options = (items, value, all) =>
+            [...(all !== undefined ? [['', all]] : []), ...items]
+              .map((item) => {
+                let [k, v, disabled] = Array.isArray(item) ? item : [item, item];
+                return `<option value="${esc(k)}" ${String(value) === String(k) ? 'selected' : ''} ${disabled ? 'disabled' : ''}>${esc(v)}</option>`;
+              })
+              .join(''),
+          sel = (id, items, value, all, extra = '') =>
+            `<select id="${id}" aria-label="${esc(all || id)}" ${extra}>${options(items, value, all)}</select>`,
+          inp = (id, v = '', type = 'text', extra = '') =>
+            `<input type="${type}" id="${id}" value="${esc(v)}" ${extra}>`,
+          tick = (id, label, on = false, extra = '') =>
+            `<label class="tick"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} ${extra}>${label}</label>`,
+          field = (l, x, full = false) =>
+            `<label class="field ${full ? 'full' : ''}"><span>${l}</span>${x}</label>`,
+          tip = (t, w = false) => `<div class="notice ${w ? 'warn' : ''}">${t}</div>`,
+          empty = (t = '没有符合条件的记录') => `<div class="empty">${t}</div>`,
+          meta = (t) => `<span class="meta">${t}</span>`,
+          off = (b) => (b ? 'disabled' : ''),
+          val = (id) => $(id).value.trim(),
+          is = (id) => $(id).checked,
+          checked = (group) => Array.from(modal.querySelectorAll(`[name="${group}"]:checked`), (i) => i.value),
+          search = (v, ph, id = 'q') =>
+            `<label class="search">${icon('search')}${inp(id, v, 'search', `placeholder="${ph}" aria-label="${ph}"`)}</label>`;
+        function choices(group, items, selected = [], cls = '', disabled = false) {
+          return `<div class="choices ${cls}">${
+            items
+              .map((item) => {
+                const [id, name] = Array.isArray(item) ? item : [item, item];
+                return tick(
+                  group + '-' + id,
+                  esc(name),
+                  selected.includes(id),
+                  `value="${esc(id)}" name="${group}" ${off(disabled)}`,
+                );
+              })
+              .join('') || '暂无匹配项'
+          }</div>`;
+        }
+        const renderTable = (headers, rows, cls = 'generic', id = '') =>
+            `<div class="scroll cowork-responsive-table-scroll" ${id ? `id="${id}"` : ''}><table class="cowork-responsive-table ${cls}"><thead><tr>${headers.map((t) => `<th scope="col" ${t.startsWith('当前日') ? 'class="num"' : ''}>${t}</th>`).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td colspan="${headers.length}" class="empty">没有符合条件的记录</td></tr>`}</tbody></table></div>`,
+          tr = (...cells) => '<tr>' + cells.map((x) => `<td>${x}</td>`).join('') + '</tr>',
+          details = (entries) =>
+            `<dl class="details">${Object.entries(entries)
+              .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
+              .join('')}</dl>`,
+          sw = (on, a, id, label, disabled = false) =>
+            btn(
+              a,
+              '',
+              id,
+              'sw' + (on ? ' on' : ''),
+              `role="switch" title="${status(on)}" aria-checked="${on}" aria-label="${status(!on)} ${esc(label)}" ${off(disabled)}`,
+            ),
+          state = (s) =>
+            `<span class="state ${s} ${['idle', 'draft', 'pending'].includes(s) ? 'dot' : ''}">${s === 'sending' ? '<i class="spinner"></i>' : ''}${labels[s]}</span>`,
+          match = (q, ...values) => values.join(' ').toLowerCase().includes(q.trim().toLowerCase());
+        const fresh = () => ({
+          q: '',
+          os: '',
+          status: '',
+          goal: '',
+          geo: [],
+          only: false,
+          origin: '',
+          lang: '',
+          media: '',
+          cid: '',
+          from: '',
+          to: '',
+          user: '',
+          type: '',
+          result: '',
+        });
+        let tab = 0,
+          app = apps[0],
+          filters = tabs.map(fresh),
+          f = filters[0],
+          picked = new Set(),
+          fold = new Set(),
+          busy = false,
+          toastTimer,
+          saveScene = {},
+          cards = false,
+          mediaTab = 0,
+          calendar = false,
+          month = today().slice(0, 7),
+          editing = '',
+          ctx = '';
+        const current = () => db.rows.filter((r) => r.app === app),
+          changed = () => current().filter(dirty),
+          selected = () => current().filter((r) => picked.has(r.id)),
+          visible = () =>
+            current().filter((r) => {
+              const a = target(r);
+              return (
+                (!f.origin || (f.origin==='ref')===!!r.history) &&
+                (!f.only || dirty(r)) &&
+                (!f.os || a.os === f.os) &&
+                (!f.status || f.status === status(a.on)) &&
+                (!f.goal || f.goal === a.goal) &&
+                (!f.geo.length || f.geo.some((g) => a.geo.includes(g))) &&
+                match(f.q, a.name, a.id)
+              );
+            });
+        function toast(t) {
+          clearTimeout(toastTimer);
+          $('toast').textContent = t;
+          toastTimer = setTimeout(() => ($('toast').textContent = ''), 3400);
+        }
+        function dlg(title, html, foot = '', cls = '') {
+          modal.className = cls;
+          modal.innerHTML = `<div class="dh pair"><h2 id="modalTitle">${esc(title)}</h2>${btn('close', icon('x'), '', 'text', 'aria-label="关闭" ' + off(busy))}</div><div class="dc" id="bodyBox">${html}<div class="err" id="error" role="alert"></div></div><div class="df">${foot || btn('close', '关闭')}</div>`;
+          if (!modal.open) modal.showModal();
+          $('bodyBox').scrollTop = 0;
+        }
+        function close() {
+          if (busy) return;
+          modal.close();
+          modal.replaceChildren();
+        }
+        function error(t) {
+          $('error').textContent = t;
+          $('error').scrollIntoView({ block: 'nearest' });
+        }
+        const foot = (a, title, id = '', danger = false) =>
+          btn('close', '取消') + btn(a, title, id, danger ? 'danger' : 'primary');
+        function go(i) {
+          tab = Number(i);
+          f = filters[tab];
+          render();
+          $('tab' + tab).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          window.scrollTo(0, 0);
+        }
+        function chooseApp(name) {
+          app = name;
+          picked.clear();
+          filters = tabs.map(fresh);
+          f = filters[tab];
+          fold.clear();
+        }
+        // Reserved toolbar slot. No file picker, upload handler or binary storage in this build.
+        function assetUploadSlot(){
+          const hint='暂未开放，请通过 Liftoff 官方平台上传素材';
+          return `<span class="uploadSlot" tabindex="0" aria-describedby="uploadHint"><button type="button" disabled aria-disabled="true" aria-describedby="uploadHint">${icon('upload')}上传素材</button><span role="tooltip" id="uploadHint">${hint}</span></span>`;
+        }
+        function render() {
+          $('nav').innerHTML = tabs
+            .map((t, i) =>
+              btn(
+                'tab',
+                t,
+                i,
+                'cowork-responsive-tab',
+                `id="tab${i}" role="tab" aria-selected="${tab === i}" aria-controls="panel"`,
+              ),
+            )
+            .join('');
+          host.setAttribute('aria-labelledby', 'tab' + tab);
+          $('settings').innerHTML =
+            btn('config', icon('settings') + '演示设置', '', 'text') +
+            '<i class="divider"></i>' +
+            btn('resetDemo', icon('reset') + '重置演示', '', 'text');
+          const heads = [
+            btn('refresh', icon('refresh') + '刷新列表') +
+              btn('new', icon('plus') + '新建 Campaign', '', 'primary'),
+            assetUploadSlot() +
+              btn('createCr', icon('plus') + '创建 Creative', '', 'primary'),
+            btn('plan', icon('plus') + '预约预算', '', 'primary'),
+            '<span class="small">Audience · 仅查询</span>',
+            btn('export', icon('download') + '导出 CSV', '', 'primary'),
+          ];
+          $('intro').innerHTML =
+            `<div class="row"><h1>${tabs[tab]}</h1><span class="clock">${btn('config', icon('clock') + '计费时区 ' + zone + ' · ' + stamp() + icon('down'), '', 'text', 'title="切换模拟账户时间"')}</span>${tab === 0 ? `<span class="status dot ${allowed() ? 'ok' : 'wait'}">${allowed() ? '可即时调整' : '仅可预约预算'}</span>` : ''}</div><div class="actions">${heads[tab]}</div>`;
+          toolbar();
+          content();
+        }
+        const seg = (a, items, index) =>
+          `<div class="seg">${items.map((v, i) => btn(a, v, i, index === i ? 'active' : '', `aria-pressed="${i === index}"`)).join('')}</div>`;
+        function toolbar() {
+          const appSel = '<label class="appsel">App ' + sel('app', apps, app) + '</label>',
+            os = sel('os', systems, f.os, '全部 OS'),
+            st = sel('status', ['开启', '暂停'], f.status, '全部状态'),
+            q = search(f.q, '搜索 Campaign 名称 / ID'),
+            clear = btn('clear', '重置筛选', '', 'link'),
+            date =
+              inp('from', f.from, 'date', 'aria-label="开始日期"') +
+              '<span class="small">至</span>' +
+              inp('to', f.to, 'date', 'aria-label="结束日期"');
+          let s = '';
+          if (!tab)
+            s =
+              appSel +
+              '<span class="divider"></span>' +
+              q +
+              os +
+              btn(
+                'geo',
+                (f.geo.length ? (f.geo.length > 2 ? `已选 ${f.geo.length} 国` : f.geo.join(' / ')) : '全部国家') +
+                  icon('down'),
+                '',
+                'filter ' + (f.geo.length ? 'blue' : ''),
+              ) +
+              st +
+              sel('goal', goals, f.goal, '全部优化目标') +
+              tick('only', '仅看已修改', f.only);
+          if (tab === 1)
+            s =
+              appSel +
+              seg('mediaTab', ['Creative', '素材库'], mediaTab) +
+              search(f.q, '搜索名称 / ID') +
+              os +
+              sel('lang', langs, f.lang, '全部语言') +
+              sel('media', ['图片', '视频'], f.media, '全部类型') +
+              (mediaTab ? '' : st) +
+              seg('cards', [icon('list') + '列表', icon('grid') + '卡片'], +cards);
+          if (tab === 2)
+            s =
+              appSel +
+              q +
+              sel('status', ['待执行', '已取消', '已执行', '执行失败'], f.status, '全部状态') +
+              (calendar ? '' : date) +
+              seg('calendar', ['列表', '日历'], +calendar);
+          if (tab === 3)
+            s =
+              search(f.q, '搜索人群名称 / ID') +
+              os +
+              sel('type', uniq(db.aud.map((a) => a.source)), f.type, '全部来源');
+          if (tab === 4)
+            s =
+              q +
+              date +
+              sel('user', uniq(db.logs.map((l) => l.user)), f.user, '全部操作人') +
+              sel('type', uniq(db.logs.map((l) => l.type)), f.type, '全部操作类型') +
+              sel(
+                'result',
+                uniq(['成功', '失败', ...db.logs.map((l) => l.verify).filter((v) => v !== '—')]),
+                f.result,
+                '提交 / 核验结果',
+              );
+          $('tools').innerHTML = s + clear;
+        }
+        function content() {
+          const pos = new Map(
+            [...host.querySelectorAll('.scroll[id]')].map((x) => [x.id, [x.scrollTop, x.scrollLeft]]),
+          );
+          host.innerHTML = [campaigns, mediaView, planView, audienceView, logView][tab]();
+          for (const [id, [t, l]] of pos)
+            if ($(id)) {
+              $(id).scrollTop = t;
+              $(id).scrollLeft = l;
+            }
+          if (!tab)
+            for (const os of systems) {
+              const v = visible().filter((r) => r.os === os);
+              if ($('all' + os))
+                $('all' + os).indeterminate = v.some((r) => picked.has(r.id)) && !v.every((r) => picked.has(r.id));
+            }
+          dock();
+        }
+        function delta(a, b, amount = true) {
+          const d = b - a,
+            sign = d > 0 ? '+' : d < 0 ? '−' : '',
+            pct = a ? sign + ((Math.abs(d) * 100) / a).toFixed(1) + '%' : d ? '—' : '0.0%';
+          return `<span class="${amount ? 'delta' : 'adjust'} ${d > 0 ? 'red' : d < 0 ? 'green' : 'muted'}">${d > 0 ? '↑ ' : d < 0 ? '↓ ' : ''}${amount ? sign + cash(Math.abs(d)) + ' (' + pct + ')' : pct}</span>`;
+        }
+        function sums(list) {
+          const before = list.reduce((s, r) => s + (r.on ? r.budget : 0), 0),
+            after = list
+              .map(target)
+              .reduce((s, r) => s + (r.on ? (Number.isSafeInteger(r.budget) ? r.budget : 0) : 0), 0),
+            invalid = list.map(target).some((r) => r.on && !Number.isSafeInteger(r.budget));
+          return `<span>当前日预算 <b class="money">${cash(before)}</b></span>${icon('arrow')}<span>调整后 <b class="money">${invalid ? '—' : cash(after)}</b></span>${invalid ? '<span class="red">输入不完整</span>' : delta(before, after)}`;
+        }
+        function roll(v) {
+          const before = v.filter((r) => r.on).length,
+            after = v.filter((r) => target(r).on).length;
+          return (
+            `<span>共 <b>${v.length}</b> 条</span><span class="green dot state">开启 <b>${before === after ? after : before + ' → ' + after}</b></span><i class="divider"></i>` +
+            sums(v)
+          );
+        }
+        function originBar(){
+          if(app!==apps[0])return '';
+          return `<div class="row refStrip">${sel('origin',[['ref','模拟样本'],['demo','其他示例']],f.origin,'全部来源')}<span>全为虚构数据，仅在浏览器中模拟操作。</span></div>`;
+        }
+        function campaigns() {
+          const rows = visible();
+          if (!rows.length) return originBar()+empty('没有匹配的 Campaign · ' + link('clear', '重置筛选'));
+          return (
+            originBar() + (allowed()
+              ? ''
+              : tip(
+                  '已过计费日即时调整窗口，可在「预算计划」中预约未来预算，或点击账户时间切换模拟时段。',
+                  true,
+                )) +
+            systems
+              .map((os) => {
+                const v = rows.filter((r) => r.os === os);
+                if (!v.length) return '';
+                return `<section class="os cowork-responsive-section"><div class="oshead pair">${btn('fold', icon(fold.has(os) ? 'right' : 'down') + osIcon(os) + os, os, 'osbtn', `aria-expanded="${!fold.has(os)}"`)}<div class="summary" id="sum${os}" title="当前筛选内，仅合计开启的 Campaign">${roll(v)}</div></div>${
+                  fold.has(os)
+                    ? ''
+                    : renderTable(
+                        [
+                          tick(
+                            'all' + os,
+                            '',
+                            v.every((r) => picked.has(r.id)),
+                            `data-all="${os}" aria-label="全选 ${os}"`,
+                          ),
+                          '状态',
+                          'Campaign Name',
+                          '国家',
+                          '优化目标',
+                          '当前日预算',
+                          '调整后预算',
+                          'Check',
+                          '操作',
+                        ],
+                        v.map(campRow),
+                        'camps',
+                        'table' + os,
+                      )
+                }</section>`;
+              })
+              .join('') +
+            '<div class="bottom pair" style="padding-bottom:10px"><span>当前筛选 ' +
+            rows.length +
+            ' / ' +
+            current().length +
+            ' 条 · 分区预算仅统计开启项</span><span>直接输入预算，按 Enter 编辑下一行 · ' +
+            link('checkVisible', 'Check All（当前筛选）') +
+            '</span></div>'
+          );
+        }
+        function checkCell(r) {
+          const c = db.checks[r.id],
+            s = mode(r),
+            id = r.id;
+          return (
+            `<div class="checkline">${state(s)}${link('check', 'Check', id)}</div>` +
+            (['diff', 'warn', 'pending', 'fail'].includes(s)
+              ? meta(
+                  link(
+                    'detail',
+                    s === 'diff' ? '查看目标与实值' : s === 'pending' ? '已提交，待核验' : '查看原因',
+                    id,
+                  ) +
+                    ' ' +
+                    (s === 'fail' ? link('save', '重试', id) : ''),
+                )
+              : '')
+          );
+        }
+        function pctCell(r) {
+          const t = target(r);
+          return Number.isSafeInteger(t.budget) && t.budget !== r.budget ? delta(r.budget, t.budget, false) : '';
+        }
+        function raw(v) {
+          return typeof v === 'number' ? v.toLocaleString('en-US') : (v ?? '');
+        }
+        function parseCash(v) {
+          v = v.trim().replace(/^\$\s*/, '');
+          return /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(v) && Number.isSafeInteger(Number(v.replaceAll(',', '')))
+            ? Number(v.replaceAll(',', ''))
+            : v;
+        }
+        function campRow(r) {
+          const t = target(r),
+            id = r.id,
+            locked = !!db.jobs[id],
+            problem = valid(r, draft(r)),
+            [lo, hi] = range(r.budget);
+          return `<tr id="r${id}" class="${dirty(r) ? 'changed' : ''} ${picked.has(id) ? 'chosen' : ''}"><td>${tick('pick' + id, '', picked.has(id), `data-pick="${id}" aria-label="选择 ${esc(r.name)}"`)}</td><td>${sw(t.on, 'switch', id, r.name, locked)}</td><td><div class="name">${esc(t.name)}</div>${meta('ID ' + id + (r.history?' · 模拟样本':'') + (r.paused && now() - r.paused > db.rules.days * day ? ' · 长期暂停' : !r.cr.length ? ' · 未关联创意' : edits(r) >= db.rules.count ? ' · 调整已达上限' : ''))}</td><td>${esc(t.geo.join(', '))}</td><td>${t.goal}</td><td class="num money">${cash(r.budget)}</td><td><div class="editcell"><label class="usd"><span>$</span>${inp('b' + id, raw(t.budget), 'text', `data-budget="${id}" aria-label="调整预算 ${id}" inputmode="numeric" maxlength="16" class="${problem ? 'bad' : ''}" title="${cash(lo)} – ${cash(hi)} · 近 24h 已调 ${edits(r)} 次" ${off(locked)}`)}</label><span id="pct${id}">${pctCell(r)}</span></div><div class="err" id="err${id}">${esc(problem)}</div></td><td id="check${id}">${checkCell(r)}</td><td><div class="row links">${link('detail', '详情', id)}${link('edit', '编辑', id)}${link('related', '素材', id)}</div></td></tr>`;
+        }
+        function dock() {
+          const list = changed(),
+            scope = current(),
+            s = selected(),
+            show = !tab && (s.length || list.length),
+            bad = list.filter((r) => valid(r, draft(r))).length;
+          $('dock').innerHTML = show
+            ? `<div class="shell pair"><div class="summary" title="预算为当前 App 所有开启项合计，包含筛选外修改"><span>已选择 <b>${s.length}</b></span><span>已修改 <b>${list.length}</b></span>${bad ? link('invalid', `异常 ${bad} 条`) : ''}<i class="divider"></i><span class="small">全 App</span>${sums(scope)}</div><div class="actions">${btn('reset', 'Reset', '', 'text')}${btn('bulk', '批量编辑', '', '', off(!s.length))}${btn('checkAll', 'Check All', '', '', `title="${s.length ? '核验勾选项' : '核验所有已修改项'}"`)}${btn('save', 'Save All', '', 'primary', off(!list.length))}</div></div>`
+            : '';
+        }
+        function editInput(el) {
+          const id = el.dataset.budget,
+            r = row(id);
+          stage(r, { budget: parseCash(el.value) });
+          const e = valid(r, draft(r));
+          el.classList.toggle('bad', !!e);
+          $('r' + id).classList.toggle('changed', dirty(r));
+          $('err' + id).textContent = e;
+          $('pct' + id).innerHTML = pctCell(r);
+          $('check' + id).innerHTML = checkCell(r);
+          $('sum' + r.os).innerHTML = roll(visible().filter((x) => x.os === r.os));
+          dock();
+        }
+        function resetDraft() {
+          for (const r of changed()) {
+            if (db.checks[r.id]?.rejected) delete db.checks[r.id];
+            delete db.draft[r.id];
+          }
+          picked.clear();
+          f.only = false;
+          persist();
+          render();
+          toast('已清除当前 App 未提交的修改与选择');
+        }
+        function showDetail(r) {
+          const c = db.checks[r.id],
+            t = target(r),
+            keys = Object.keys(draft(r));
+          let out = details({
+            Campaign: r.name,
+            ID: r.id,
+            '应用 / OS': r.app + ' · ' + r.os + ' · ' + r.type,
+            投放状态: status(r.on) + (r.paused ? ' · 自 ' + iso(r.paused).replace('T', ' ') + ' 暂停' : ''),
+            当前日预算: cash(r.budget),
+            允许范围:
+              range(r.budget).map(cash).join(' – ') + ' · 24h 内已调 ' + edits(r) + ' / ' + db.rules.count + ' 次',
+            优化目标: r.goal + ' · ' + r.value + (r.goal.startsWith('ROAS') ? '%' : ' USD') + '（仅供参考）',
+            'CPA 事件': r.event || '—',
+            国家: r.geo.join(', '),
+            Audience: `包含 ${fmt('', r.include)} / 排除 ${fmt('', r.exclude)}`,
+            'Tracking URL': r.url,
+            Creative: r.cr.map((k) => creative(k).name + ' · ' + status(creative(k).on)).join('；') || '无',
+          });
+          if(r.history)out=tip('以下为虚构的目标国家近七天数据。')+renderTable(['历史国家','期间花费（模拟）','安装'],r.history.map(([g,sp,n])=>tr(esc(g),Number(sp).toFixed(2),Number(n).toLocaleString('en-US'))),'')+'<h3>公开演示配置</h3>'+out;
+          if (keys.length) out = tip('待提交：' + esc(summary(draft(r))) + ' ' + esc(valid(r, draft(r)))) + out;
+          if (c) {
+            out =
+              `<div class="pair gap">${state(c.state)}<small>${c.rejected ? '提交' : '核验'}时间 ${esc(c.time)} ${zone}</small></div>` +
+              (c.reason ? tip(esc(c.reason), true) : '') +
+              (c.expected
+                ? renderTable(
+                    ['项目', '目标值', '实际回查值'],
+                    Object.keys(c.expected).map((k) =>
+                      tr(fields[k], esc(fmt(k, c.expected[k])), c.actual ? esc(fmt(k, c.actual[k])) : '—'),
+                    ),
+                    '',
+                  )
+                : '') +
+              '<h3>当前配置</h3>' +
+              out;
+          }
+          dlg(
+            'Campaign 详情',
+            out,
+            (c?.state === 'diff' && !keys.length
+              ? btn('accept', '接受实际值', r.id) + btn('reapply', '重新提交', r.id)
+              : '') +
+              btn('check', 'Check', r.id) +
+              btn('edit', '编辑', r.id, 'primary'),
+            'drawer',
+          );
+        }
+        function geoFilter() {
+          dlg(
+            '筛选国家 / 地区',
+            tip('多选时匹配任意一个国家，不选则展示全部。') + choices('country', countries, f.geo, 'geo'),
+            btn('unselect', '清空选择', '', 'text') + foot('applyGeo', '应用筛选'),
+          );
+        }
+        function bulk() {
+          dlg(
+            '批量编辑 · ' + picked.size + ' 条',
+            tip('按调整栏现值计算，百分比结果四舍五入到整数美元。应用后仍需 Save All。') +
+              `<div class="fields">${field('调整方式', sel('method', ['统一设置', '增加金额', '减少金额', '增加百分比', '减少百分比', '批量开启', '批量暂停'], '统一设置'))}<label class="field" id="amountBox"><span id="amountLabel">金额（USD）</span>${inp('amount', '', 'number', 'min="0"')}</label></div><div class="gap" id="bulkPreview"></div>`,
+            foot('doBulk', '应用到草稿'),
+            'wide',
+          );
+          bulkModel();
+        }
+        function bulkModel(apply = false) {
+          const m = $('method').selectedIndex,
+            n = Number(val('amount')),
+            pct = m === 3 || m === 4,
+            ok = m >= 5 || (val('amount') && n > 0 && Number.isFinite(n) && (pct || Number.isSafeInteger(n)));
+          $('amountBox').hidden = m >= 5;
+          $('amountLabel').textContent = pct ? '百分比（%）' : '金额（USD）';
+          const arr = selected().map((r) => {
+            const base = target(r).budget,
+              patch =
+                m >= 5
+                  ? { on: m === 5 }
+                  : {
+                      budget: ok
+                        ? Math.round([n, base + n, base - n, base * (1 + n / 100), base * (1 - n / 100)][m])
+                        : '',
+                    },
+              e = db.jobs[r.id] ? '有待生效请求' : !ok ? '请输入有效正数' : valid(r, { ...draft(r), ...patch });
+            return { r, patch, e };
+          });
+          $('bulkPreview').innerHTML = renderTable(
+            ['Campaign', '当前生效', '调整后', '校验'],
+            arr.map(({ r, patch, e }) =>
+              tr(
+                esc(r.name),
+                m >= 5 ? status(r.on) : cash(r.budget),
+                m >= 5 ? status(patch.on) : cash(patch.budget),
+                e ? `<span class="red">${esc(e)}</span>` : '✓ 可应用',
+              ),
+            ),
+            '',
+          );
+          if (!apply) return;
+          if (!ok || arr.some((x) => x.e)) return error('存在无效修改，请调整数值或重新选择 Campaign。');
+          for (const { r, patch } of arr) stage(r, patch);
+          close();
+          content();
+          toast('已应用到草稿，请核对后保存');
+        }
+        let batch = [];
+        function confirmSave(id) {
+          batch = id ? [row(id)] : changed();
+          if (!batch.length || batch.some((r) => !dirty(r))) return toast('没有待提交的修改');
+          const bad = batch.filter((r) => valid(r, draft(r)) || db.jobs[r.id]);
+          if (bad.length)
+            return dlg(
+              '请先处理 ' + bad.length + ' 条异常',
+              tip('本次未提交。可返回修正或撤销对应草稿。', true) +
+                renderTable(
+                  ['Campaign', '校验原因', '处理'],
+                  bad.map((r) =>
+                    tr(
+                      esc(r.name),
+                      esc(valid(r, draft(r)) || '正在延迟生效'),
+                      link('edit', '修正', r.id) + ' ' + link('discard', '撤销', r.id),
+                    ),
+                  ),
+                  '',
+                ),
+              btn('close', '返回列表'),
+              'wide',
+            );
+          const rows = batch.flatMap((r) =>
+            Object.keys(draft(r)).map((k, i) =>
+              tr(
+                i ? '' : esc(r.name) + meta(r.id),
+                fields[k],
+                esc(fmt(k, r[k])),
+                esc(fmt(k, draft(r)[k])),
+                k === 'budget' ? delta(r.budget, draft(r)[k], false) : '—',
+                i ? '' : sel('scene' + r.id, Object.entries(scenarios), saveScene[r.id] || 'normal'),
+              ),
+            ),
+          );
+          dlg(
+            '确认提交 · ' + batch.length + ' 条 Campaign',
+            tip(
+              `仅提交本地模拟请求，成功后自动 Check 一次。${id ? '仅重试当前项。' : '包含当前 App 筛选外的草稿。'}`,
+            ) +
+              `<div class="pair gap"><span>共 ${rows.length} 项修改</span>${btn('mix', '填入异常演练场景', '', 'sm', off(batch.length < 2))}</div>` +
+              renderTable(['Campaign', '修改项目', '修改前', '修改后', '变化幅度', '模拟响应'], rows, '') +
+              `<div class="hint gap">可逐条选择模拟响应。延迟生效需等 5 秒后再 Check；查询失败无需重新提交。</div>`,
+            foot('submit', '确认提交（' + batch.length + '）'),
+            'wide',
+          );
+        }
+        function showProgress(list, title) {
+          dlg(
+            title,
+            `<div class="pair"><span id="phase">准备中</span><b id="count">0 / ${list.length}</b></div><progress class="gap" id="progress" value="0" max="${list.length}"></progress>` +
+              renderTable(
+                ['Campaign', '提交结果', '核验结果', '说明 / 处理'],
+                list.map((r) =>
+                  tr(
+                    esc(r.name) + meta(r.id),
+                    `<div id="send${r.id}">—</div>`,
+                    `<div id="read${r.id}">—</div>`,
+                    `<div id="msg${r.id}"></div>`,
+                  ),
+                ),
+                '',
+              ),
+            '<span class="small">处理中，请勿刷新或关闭页面</span>',
+            'wide',
+          );
+        }
+        function progress(i, n, text) {
+          $('phase').textContent = text;
+          $('count').textContent = i + ' / ' + n;
+          $('progress').value = i;
+          $('progress').max = n || 1;
+        }
+        function showResult(r, c) {
+          const id = r.id;
+          $('read' + id).innerHTML = c.rejected ? '—' : state(c.state);
+          $('msg' + id).innerHTML =
+            esc(c.reason || '') +
+            (c.state === 'diff'
+              ? meta(
+                  '目标 ' +
+                    esc(summary(c.expected)) +
+                    ' · 实际 ' +
+                    esc(summary(c.actual)) +
+                    ' · ' +
+                    esc(c.time) +
+                    ' ' +
+                    zone,
+                )
+              : '');
+        }
+        async function execute(list, submit) {
+          if (busy || !list.length) return;
+          busy = true;
+          const scenes = submit ? list.map((r) => val('scene' + r.id)) : [],
+            results = [],
+            pending = [];
+          showProgress(list, submit ? '提交与自动核验' : 'Check · 重新读取配置');
+          try {
+            if (submit) {
+              let i = 0;
+              for (const r of list) {
+                progress(i, list.length, '正在提交');
+                $('send' + r.id).innerHTML = state('sending');
+                const c = await saveOne(r, copy(draft(r)), scenes[i]);
+                delete saveScene[r.id];
+                $('send' + r.id).innerHTML = c.rejected ? state('fail') : '<span class="green">✓ 已提交</span>';
+                showResult(r, c);
+                if (c.rejected) results.push([r, c]);
+                else {
+                  picked.delete(r.id);
+                  pending.push(r);
+                }
+                progress(++i, list.length, '正在提交');
+              }
+              await delay(400);
+            } else pending.push(...list);
+            let i = 0;
+            for (const r of pending) {
+              progress(i, pending.length, submit ? '自动核验中' : '回查中 · 不会提交草稿');
+              $('read' + r.id).innerHTML = '<span class="state sending"><i class="spinner"></i>核验中</span>';
+              const c = await check(r.id, submit);
+              results.push([r, c]);
+              showResult(r, c);
+              if (!submit && dirty(r)) $('msg' + r.id).innerHTML += meta('草稿未提交，仅核对服务端配置');
+              progress(++i, pending.length, '正在核验');
+            }
+            for (const [r, c] of results) {
+              if (c.state !== 'ok')
+                $('msg' + r.id).innerHTML +=
+                  '<div class="row">' +
+                  link('detail', '详情', r.id) +
+                  (c.rejected
+                    ? link('save', '单独重试', r.id)
+                    : c.state === 'diff'
+                      ? link('reapply', '重新提交', r.id)
+                      : link('check', '重新 Check', r.id)) +
+                  '</div>';
+            }
+            const ok = results.filter((x) => x[1].state === 'ok').length,
+              failed = results.filter((x) => x[1].rejected).length;
+            progress(
+              list.length,
+              list.length,
+              `${submit ? '提交成功 ' + (list.length - failed) + ' · 失败 ' + failed + ' ｜ ' : ''}核验成功 ${ok} · 待处理 ${list.length - failed - ok}`,
+            );
+          } finally {
+            busy = false;
+            modal.querySelector('.dh button').disabled = false;
+            modal.querySelector('.df').innerHTML = btn('close', '完成', '', 'primary');
+            if (submit && f.only && !changed().length) {
+              f.only = false;
+              toolbar();
+            }
+            content();
+          }
+        }
+        function configure() {
+          const s = db.rules;
+          dlg(
+            '演示设置',
+            tip('模拟账户时间固定在所选时刻。推进日期会按 UTC+8 零点执行到期计划，已执行的记录不会回滚。') +
+              `<div class="fields">${field('账户日期 · UTC+8', inp('simDate', today(), 'date', `min="${today()}"`))}${field('模拟时间', inp('simTime', db.time.slice(11), 'time'))}</div><div class="row gap">${link('morning', '切至 09:30')}${link('late', '切至 15:00')}${link('next', '次日 00:00')}</div><h3>账户规则</h3><div class="fields">${[
+                ['min', '最低日预算（USD）'],
+                ['pct', '单次允许幅度（±%）'],
+                ['count', '24 小时最多调整次数'],
+                ['hour', '计费日前几小时可调整'],
+                ['days', '允许重启的最长暂停天数'],
+              ]
+                .map(([k, l]) => field(l, inp('rule' + k, s[k], 'number', 'min="1"')))
+                .join(
+                  '',
+                )}${field('开启前校验', tick('needCr', '检查有效创意', s.creative))}</div><h3>异常演练</h3><p class="muted">返回 Campaign 管理后，可用下方按钮为前五条可调的其他示例项生成 +10% 草稿，依次模拟成功、失败、延迟、不一致、查询失败。已有草稿不会被覆盖。</p>${btn('exercise', '生成演练草稿', '', '', 'title="使用已生效的规则和时间，不保存此窗口的修改"')}<small class="gap">生成演练草稿使用当前已生效的设置。未保存的设置不生效。</small>`,
+            foot('configSave', '保存设置'),
+            'drawer',
+          );
+        }
+        function configSave() {
+          const s = {};
+          for (const [k, lim] of Object.entries({ min: 100000, pct: 100, count: 9999, hour: 24, days: 36500 })) {
+            s[k] = +val('rule' + k);
+            if (!Number.isInteger(s[k]) || s[k] < 1 || s[k] > lim)
+              return error(
+                `「${$('rule' + k).parentElement.firstElementChild.textContent}」请输入 1 到 ${lim} 的整数`,
+              );
+          }
+          s.creative = is('needCr');
+          const t = val('simDate') + 'T' + val('simTime');
+          if (!Number.isFinite(wall(t)) || val('simDate') < today() || t.length !== 16)
+            return error('请选择完整的日期、时间，日期不得早于当前模拟日');
+          API.flush();
+          if (Object.keys(db.jobs).length) return error('存在尚未生效的提交，请等待 5 秒后再操作');
+          const n = API.advance(t, s);
+          month = today().slice(0, 7);
+          close();
+          render();
+          toast('已保存设置' + (n ? '，已处理 ' + n + ' 个到期计划' : ''));
+        }
+        function exercise() {
+          const list = current()
+            .filter((r) => !r.history && !dirty(r) && !db.jobs[r.id] && !valid(r, { budget: Math.round(r.budget * 1.1) }))
+            .slice(0, 5);
+          if (list.length < 5) return error('可演练项不足 5 条。请先保存早间时段和默认规则，并处理现有草稿。');
+          picked.clear();
+          list.forEach((r, i) => {
+            stage(r, { budget: Math.round(r.budget * 1.1) });
+            saveScene[r.id] = Object.keys(scenarios)[i];
+            picked.add(r.id);
+          });
+          filters[0] = fresh();
+          filters[0].only = true;
+          fold.clear();
+          close();
+          go(0);
+          toast('演练草稿已生成，点击 Save All 开始演练');
+        }
+        function editor(id) {
+          const r = id && row(id);
+          if (r && db.jobs[id]) {
+            if (modal.open) return error('等待延迟请求生效后再核验');
+            return toast('请稍候重新 Check，确认生效后再编辑');
+          }
+          editing = id;
+          const t = r
+              ? target(r)
+              : {
+                  app,
+                  os: f.os || systems[0],
+                  name: '',
+                  type: 'UA',
+                  budget: Math.max(db.rules.min, 1000),
+                  goal: 'CPI',
+                  value: 2.5,
+                  event: '',
+                  geo: [],
+                  cr: [],
+                  include: [],
+                  exclude: [],
+                  url: 'https://tracker.example.invalid/click?campaign=demo',
+                },
+            ro = off(!!r);
+          dlg(
+            id ? '编辑 Campaign' : '新建 Campaign',
+            tip(
+              id
+                ? '名称、App、OS、类型、Audience 和追踪链接只读。预算、启停与创意关联通过独立操作处理。'
+                : '新建后默认暂停。选择已开启的 Creative，创建后可在列表中开启。',
+            ) +
+              `<h3>基础信息</h3><div class="fields">${field('Campaign Name *', inp('ename', t.name, 'text', ro + ' placeholder="例如 NOVA_LIVE_TW_AND_UA_CPI_001"'), true)}${field('App', sel('eapp', apps, t.app, undefined, ro))}${field('OS', sel('eos', systems, t.os, undefined, ro))}${field('Campaign Type', sel('etype', ['UA', 'RE'], t.type, undefined, ro))}${field('Daily Budget · USD *', inp('ebudget', raw(t.budget), 'text', 'inputmode="numeric"') + '<small class="red" id="ebErr"></small>')}</div><h3>优化目标</h3><div class="fields">${field('Optimization Goal', sel('egoal', goals, t.goal,undefined,'aria-describedby="goalError"'))}${field('Goal Value · <span id="unit"></span> *', inp('evalue', t.value, 'number', 'step="any"'))}<label id="eventBox" class="field full">CPA Optimization Event *<select id="eevent"></select></label></div><div class="err" role="alert" id="goalError"></div><small class="gap">Goal Value 仅作参考，不直接影响实际表现。RE 仅支持 CPA / ROAS D7；ROAS D28 仅适用于 iOS UA。</small><h3>Country Targeting * · 仅投放所选国家</h3>${choices('targetGeo', countries, t.geo, 'geo')}<h3>Audience · ${r ? '只读' : '可选'}</h3><div id="audBox"></div><h3>Tracking URL *</h3>${field('Click Tracking URL', inp('url', t.url, 'url', ro))}<h3>Creative · 关联创意</h3><div id="crBox"></div><small class="gap">仅显示同 App / OS 的创意。使用素材管理可创建更多 Creative。</small>`,
+            foot('storeEdit', r ? '应用到草稿' : '创建并暂停'),
+            'drawer',
+          );
+          changeTargets(t);
+          editGoal(t.event);
+          budgetHint();
+          if (!r) $('ename').focus();
+        }
+        function changeTargets(t = {}) {
+          const os = val('eos'),
+            a = val('eapp'),
+            aud = db.aud.filter((x) => x.platform === os).map((x) => [x.id, x.name]);
+          $('audBox').innerHTML =
+            '<div class="fields"><div class="field">包含' +
+            choices('inc', aud, t.include || [], 'one', !!editing) +
+            '</div><div class="field">排除' +
+            choices('exc', aud, t.exclude || [], 'one', !!editing) +
+            '</div></div>';
+          $('crBox').innerHTML = choices(
+            'editCr',
+            db.creatives
+              .filter((x) => x.os === os && x.app === a)
+              .map((c) => [c.id, c.name + ' · ' + status(c.on)]),
+            t.cr || [],
+            'one',
+          );
+        }
+        function editGoal(selected = '') {
+          const a = val('eapp'),
+            os = val('eos'),
+            type = val('etype'),
+            g = val('egoal');
+          $('egoal').innerHTML = options(goals, g);
+          const problem=goalError(os,type,g);
+          $('goalError').textContent=problem;
+          $('egoal').setAttribute('aria-invalid',String(!!problem));
+          $('error').textContent='';
+          $('unit').textContent = val('egoal').startsWith('ROAS') ? '%' : 'USD';
+          $('eventBox').hidden = val('egoal') !== 'CPA';
+          $('eevent').innerHTML = options(
+            events(a, os, type).map((e) => [e.id, `${e.name} · ${e.id}${e.ready ? '' : ' · 未就绪'}`, !e.ready]),
+            selected,
+            '请选择已就绪事件',
+          );
+        }
+        function budgetHint() {
+          const b = parseCash(val('ebudget')),
+            r = row(editing);
+          $('ebErr').textContent = r ? (b !== r.budget ? valid(r, { budget: b }) : '') : capError(b);
+          return $('ebErr').textContent;
+        }
+        function storeEdit() {
+          const r = row(editing),
+            a = {
+              app: val('eapp'),
+              name: val('ename'),
+              type: val('etype'),
+              os: val('eos'),
+              budget: parseCash(val('ebudget')),
+              goal: val('egoal'),
+              value: Number(val('evalue')),
+              event: val('egoal') === 'CPA' ? val('eevent') : '',
+              geo: checked('targetGeo'),
+              url: val('url'),
+              cr: checked('editCr'),
+              include: checked('inc'),
+              exclude: checked('exc'),
+            };
+          if(goalError(a.os,a.type,a.goal)) return error(goalError(a.os,a.type,a.goal));
+          if (!a.name) return error('请填写 Campaign Name');
+          if (budgetHint()) return error($('ebErr').textContent);
+          if (!Number.isFinite(a.value) || a.value <= 0 || (a.goal.startsWith('ROAS') && a.value < 1))
+            return error('Goal Value 必须为正数，ROAS 最低为 1%');
+          if (a.include.some((x) => a.exclude.includes(x))) return error('包含和排除人群不能重复');
+          try {
+            if (!['https:', 'http:'].includes(new URL(a.url).protocol)) throw Error();
+          } catch {
+            return error('请输入有效的 http 或 https Tracking URL');
+          }
+          const patch = r ? { ...draft(r), ...pick(a, ['budget', 'goal', 'value', 'event', 'geo', 'cr']) } : {};
+          if (r) for (const k of Object.keys(patch)) if (sameField(patch[k], r[k])) delete patch[k];
+          const problem = valid(r || a, patch);
+          if (problem) return error(problem);
+          if (r) {
+            stage(r, patch);
+            close();
+            content();
+            toast(dirty(r) ? '已加入草稿，请点击 Save All' : '当前配置没有变化');
+          } else {
+            const newRow = API.create(a);
+            chooseApp(a.app);
+            close();
+            render();
+            $('table' + a.os).scrollTop = 0;
+            toast('已创建 ' + newRow.id + ' · 默认暂停');
+          }
+        }
+        // Scheduled caps are evaluated against their predecessor, not an unsaved table input.
+        function predecessor(r, d) {
+          return (
+            due(r)
+              .filter((p) => p.date < d)
+              .at(-1)?.budget ?? r.budget
+          );
+        }
+        function planRow(p) {
+          const r = row(p.cid),
+            s = p.state;
+          return {
+            r,
+            s,
+            was: p.old ?? predecessor(r, p.date),
+            cls: { 已执行: 'done', 已取消: 'stopped', 执行失败: 'failed' }[s] || '',
+          };
+        }
+        const between = (d) => (!f.from || d >= f.from) && (!f.to || d <= f.to);
+        function planView() {
+          const list = db.plans
+            .filter((p) => {
+              const r = row(p.cid);
+              return (
+                r.app === app &&
+                match(f.q, r.name, r.id) &&
+                (!f.status || p.state === f.status) &&
+                (calendar || between(p.date))
+              );
+            })
+            .sort((a, b) => a.date.localeCompare(b.date));
+          const head = `<div class="pair gap muted">${calendar ? `<div class="row">${btn('month', '‹', -1)}<b>${month}</b>${btn('month', '›', 1)}${link('month', '本月', 0)}</div>` : `<b>预算计划 · ${list.length} 条</b>`}<span class="small">账户计费日 00:00（${zone}）生效 · ${link('config', '切换模拟时间')}</span></div>`;
+          if (!calendar)
+            return (
+              head +
+              renderTable(
+                ['生效日期', 'Campaign', 'OS', '生效前预算', '目标日预算', '变化', '执行状态', '操作'],
+                list.map((p) => {
+                  const { r, s, was } = planRow(p);
+                  return tr(
+                    p.date,
+                    esc(r.name) + meta(r.id),
+                    r.os,
+                    cash(was),
+                    cash(p.budget),
+                    delta(was, p.budget, false),
+                    `<span class="${s === '已执行' ? 'green' : s === '执行失败' ? 'red' : 'muted'}">${s}</span>`,
+                    `<div class="actions">${link('planDetail', '详情', p.id)}${s === '待执行' ? link('cancelPlan', '取消预约', p.id) : ''}</div>`,
+                  );
+                }),
+              )
+            );
+          const start = wall(month + '-01T00:00'),
+            first = start - ((new Date(start).getUTCDay() + 6) % 7) * day;
+          return (
+            head +
+            '<div class="scroll cowork-responsive-table-scroll"><div class="calendar">' +
+            [...'一二三四五六日'].map((d) => `<div class="weekday">周${d}</div>`).join('') +
+            Array.from({ length: 42 }, (_, i) => {
+              const d = dateOf(first + i * day);
+              return `<div class="day ${d === today() ? 'today' : !d.startsWith(month) ? 'other' : ''}"><b>${d.slice(-2)}</b> ${d === today() ? '今天' : ''}${list
+                .filter((p) => p.date === d)
+                .map((p) => {
+                  const { r, s, was, cls } = planRow(p);
+                  return btn(
+                    'planDetail',
+                    `${r.os} · ${esc(r.geo.join('/'))} · ${r.id.slice(-4)}<br>${cash(was)} → ${cash(p.budget)}<br>${s}`,
+                    p.id,
+                    cls,
+                    `title="${esc(r.name)}"`,
+                  );
+                })
+                .join('')}</div>`;
+            }).join('') +
+            '</div></div>'
+          );
+        }
+        function planForm() {
+          dlg(
+            '预约预算',
+            tip('按账户时间 00:00 生效，不受即时调整时段限制。同一 Campaign 同日重复预约将更新原计划。') +
+              `<div class="fields">${field('生效日期', inp('pdate', dateOf(now() + day), 'date', `min="${dateOf(now() + day)}"`))}${field('目标日预算 · USD', inp('pbudget', '', 'text', 'inputmode="numeric"'))}</div><h3>Campaign · ${app}</h3><div class="row gap">${search('', '搜索名称 / ID', 'psearch')}${link('pall', '全选匹配项')}${link('pnone', '清空')}</div>${choices(
+                'pc',
+                current().map((r) => [r.id, r.name + ' · ' + cash(r.budget)]),
+                [...picked],
+                'one',
+              )}<div class="gap" id="planInfo"></div>`,
+            foot('savePlan', '确认预约'),
+            'drawer',
+          );
+          planInfo();
+        }
+        function planInfo(save = false) {
+          const d = val('pdate'),
+            b = parseCash(val('pbudget')),
+            ids = checked('pc'),
+            arr = ids.map((id) => {
+              const r = row(id),
+                base = predecessor(r, d),
+                next = due(r).find((p) => p.date > d);
+              let e = capError(b, base);
+              if (!e && next && capError(next.budget, b)) e = '将导致后续 ' + next.date + ' 的预约超出幅度';
+              return { r, base, e };
+            });
+          const problem = !ids.length
+            ? '请勾选 Campaign'
+            : !d || d <= today()
+              ? '请选择未来日期'
+              : arr.find((a) => a.e)?.e || '';
+          $('planInfo').innerHTML =
+            `已选 ${ids.length} 条` +
+            arr
+              .map(
+                (x) =>
+                  `<div class="hint ${x.e ? 'red' : ''}">${x.r.id} · ${cash(x.base)} → ${cash(b)} ${esc(x.e)}</div>`,
+              )
+              .join('');
+          if (!save) return;
+          if (problem) return error(problem);
+          for (const { r } of arr) API.schedule(r, d, b);
+          persist();
+          month = d.slice(0, 7);
+          filters[2] = f = fresh();
+          close();
+          render();
+          toast('已预约 ' + ids.length + ' 条 · ' + d + ' 00:00');
+        }
+        function planDetail(id, cancel = false) {
+          const p = db.plans.find((x) => x.id === id),
+            { r, was } = planRow(p);
+          dlg(
+            cancel ? '确认取消这次预约？' : '预约详情',
+            details({
+              Campaign: r.name,
+              生效时间: p.date + ' 00:00 ' + zone,
+              预算变化: cash(was) + ' → ' + cash(p.budget),
+              状态: p.state,
+              说明: p.error || '—',
+            }),
+            p.state === '待执行'
+              ? foot(cancel ? 'cancelYes' : 'cancelPlan', cancel ? '确认取消预约' : '取消预约', id, true)
+              : '',
+          );
+        }
+        function audienceView() {
+          const rows = db.aud.filter(
+            (a) => match(f.q, a.name, a.id) && (!f.os || a.platform === f.os) && (!f.type || f.type === a.source),
+          );
+          return renderTable(
+            ['Audience 名称', 'Audience ID', '平台 · Platform', '来源 · Source'],
+            rows.map((a) => tr(esc(a.name), a.id, a.platform, a.source)),
+          );
+        }
+        const logHeads = [
+            '操作时间',
+            '操作人',
+            'App',
+            'Campaign / 对象',
+            'Campaign / 对象 ID',
+            '操作类型',
+            '修改前',
+            '修改后',
+            '提交结果',
+            '核验结果',
+            '详情',
+          ],
+          logLine = (l) => [
+            l.time,
+            l.user,
+            l.app,
+            l.name,
+            l.cid,
+            l.type,
+            l.before,
+            l.after,
+            l.result,
+            l.verify,
+            l.note,
+          ];
+        function filteredLogs() {
+          return db.logs.filter(
+            (l) =>
+              between(l.time.slice(0, 10)) &&
+              match(f.q, l.name, l.cid) &&
+              (!f.user || l.user === f.user) &&
+              (!f.type || l.type === f.type) &&
+              (!f.result || [l.result, l.verify].includes(f.result)),
+          );
+        }
+        function logView() {
+          const rows = filteredLogs();
+          return (
+            `<div class="pair gap"><b>操作记录 · ${rows.length} 条</b><span class="small">所有 App · ${zone} · 记录提交、回查与本地配置变动</span></div>` +
+            renderTable(
+              ['时间 / 操作人', 'Campaign / 对象', '操作类型', '修改前', '修改后', '提交结果', '核验结果', '操作'],
+              rows.map((l) =>
+                tr(
+                  l.time + meta(l.user),
+                  esc(l.name) + meta(esc(l.app + ' ' + l.cid)),
+                  esc(l.type),
+                  esc(l.before),
+                  esc(l.after),
+                  `<span class="${l.result === '成功' ? 'green' : 'red'}">${l.result}</span>`,
+                  esc(l.verify),
+                  link('log', '详情', l.id),
+                ),
+              ),
+            )
+          );
+        }
+        function exportCsv() {
+          const rows = filteredLogs();
+          if (!rows.length) return toast('没有可导出的记录');
+          const csv = [logHeads, ...rows.map(logLine)]
+              .map((arr) =>
+                arr
+                  .map((v) => '"' + (/^[\s]*[=+@\-]/.test(v) ? "'" : '') + String(v).replaceAll('"', '""') + '"')
+                  .join(','),
+              )
+              .join('\r\n'),
+            url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' })),
+            a = document.createElement('a');
+          a.href = url;
+          a.download = 'Liftoff-log-' + today() + '.csv';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          toast('已生成 ' + rows.length + ' 条 CSV 记录');
+        }
+        function artwork(a) {
+          const i = a.art ?? 0,
+            [bg, accent] = [
+              ['#1a3152', '#69dcca'],
+              ['#b33f52', '#ffdd9c'],
+              ['#3543a5', '#a5edfa'],
+              ['#192e51', '#78e4ca'],
+              ['#136074', '#9af0af'],
+            ][i];
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480"><rect width="320" height="480" fill="${bg}"/><g fill="${accent}"><circle cx="160" cy="207" r="85"/><circle cx="55" cy="94" r="9"/><circle cx="265" cy="281" r="13"/></g><g font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle"><text x="160" y="57" fill="white" font-size="21">${a.app}</text><text x="160" y="222" fill="${bg}" font-size="41">${['LIVE', 'PARTY', 'MUSIC', 'LIVE', 'HELLO'][i]}</text><text x="160" y="354" fill="white" font-size="25">${['Live tonight', 'Find your crew', 'On air now', 'Join the party', 'Meet friends'][i]}</text><rect x="78" y="393" width="164" height="44" rx="22" fill="white"/><text x="160" y="422" fill="${bg}" font-size="20">Join now</text></g></svg>`;
+          return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+        function thumb(a) {
+          return btn(
+            'preview',
+            `<img alt="${esc(a.name)}" src="${artwork(a)}" loading="lazy">${a.media === '视频' ? '<b>▶</b>' : ''}`,
+            a.id,
+            'thumb',
+          );
+        }
+        function mediaView() {
+          const data = (mediaTab ? db.assets : db.creatives).filter(
+            (c) =>
+              c.app === app &&
+              (!f.cid || affected(c).some((r) => r.id === f.cid)) &&
+              match(f.q, c.name, c.id) &&
+              (!f.os || c.os === f.os) &&
+              (!f.lang || c.lang === f.lang) &&
+              (!f.media || (mediaTab ? c : asset(c.asset)).media === f.media) &&
+              (mediaTab || !f.status || status(c.on) === f.status),
+          );
+          const bar = `<div class="pair gap"><div class="row"><b>${mediaTab ? '素材库' : 'Creative'} · ${data.length}</b>${f.cid ? `<span class="small wrap">已关联 ${esc(row(f.cid).name)}</span>${link('clear', '查看全部') + link('manage', '管理关联', f.cid)}` : ''}</div><span class="small">${mediaTab ? '点击缩略图预览已有素材 · 新素材请在 Liftoff 官方平台上传' : '启停对所有已关联的 Campaign 生效'}</span></div>`;
+          function affected(c) {
+            return mediaTab
+              ? uniq(db.creatives.filter((x) => [x.asset, x.end].includes(c.id)).flatMap(linked))
+              : linked(c);
+          }
+          const cells = data.map((c) => {
+            const a = mediaTab ? c : asset(c.asset),
+              title =
+                `<div class="wrap bold">${esc(c.name)}</div>` +
+                meta(c.id + (mediaTab ? '' : ` · ${c.type.toUpperCase()} · ${c.slot}`)),
+              describe = c.os + ' · ' + c.lang + ' · ' + a.media,
+              links = link('links', affected(c).length + ' 条 Campaign', c.id),
+              actions = `<div class="actions">${link('preview', '预览', a.id)}${mediaTab ? link('createCr', '创建 Creative', c.id) : link('attach', '管理关联', c.id)}</div>`,
+              control = mediaTab ? meta(c.ai ? '已声明 AI' : '—') : sw(c.on, 'crSwitch', c.id, c.name);
+            return cards
+              ? `<article class="tile cowork-responsive-card">${thumb(a)}${title}<div class="pair">${describe}${control}</div><div>${links}</div>${actions}</article>`
+              : tr(thumb(a), title, describe, control, links, actions);
+          });
+          return (
+            bar +
+            (cards
+              ? cells.length
+                ? '<div class="gallery cowork-responsive-card-grid">' + cells.join('') + '</div>'
+                : empty()
+              : renderTable(
+                  ['预览', '名称 / ID', 'OS · 语言 · 类型', mediaTab ? 'AI 声明' : '全局状态', '已关联', '操作'],
+                  cells,
+                ))
+          );
+        }
+        async function preview(id) {
+          const a = asset(id);
+          dlg(
+            '素材预览',
+            `<div class="media" id="media">${a.media === '图片' ? `<img alt="${esc(a.name)}" src="${artwork(a)}">` : '<span style="color:white">读取本地视频…</span>'}</div>` +
+              details({
+                素材: a.name,
+                ID: a.id,
+                归属: a.app + ' · ' + a.os + ' · ' + a.lang,
+                类型: a.media + (a.ai ? ' · 已声明 AI' : ''),
+                已复用:
+                  db.creatives
+                    .filter((c) => [c.asset, c.end].includes(id))
+                    .map((c) => c.name)
+                    .join('；') || '无',
+              }),
+            foot('createCr', '用此素材创建 Creative', id),
+          );
+          const box = $('media');
+          const src = a.media === '视频' ? sampleVideo : artwork(a);
+          if (a.media === '视频') {
+            box.innerHTML = '<video controls playsinline preload="metadata" loop></video>';
+            box.firstChild.src = src;
+          } else box.firstChild.src = src;
+        }
+        function showLinks(id) {
+          const list = mediaTab
+            ? uniq(db.creatives.filter((c) => [c.asset, c.end].includes(id)).flatMap(linked))
+            : linked(creative(id));
+          dlg(
+            '已关联的 Campaign · ' + list.length,
+            renderTable(
+              ['Campaign', 'OS', '状态'],
+              list.map((r) => tr(esc(r.name) + meta(r.id), r.os, status(r.on))),
+              '',
+            ),
+            mediaTab ? btn('close', '关闭') : foot('attach', '管理关联', id),
+            'drawer',
+          );
+        }
+        function manageLinks(id) {
+          const c = creative(id);
+          dlg(
+            '管理关联 · ' + c.name,
+            tip('勾选即关联，取消勾选即解除关联。仅展示同 App、同 OS 的 Campaign。') +
+              choices(
+                'attach',
+                current()
+                  .filter((r) => r.os === c.os)
+                  .map((r) => [r.id, r.name + ' · ' + status(r.on)]),
+                linked(c).map((r) => r.id),
+                'one',
+              ),
+            foot('attachYes', '保存关联', id),
+            'drawer',
+          );
+        }
+        function confirmCr(id) {
+          const c = creative(id);
+          dlg(
+            '确认' + status(!c.on) + ' Creative？',
+            tip(
+              '全局状态将影响 ' + linked(c).length + ' 条关联 Campaign。仅从单条移除请使用「管理关联」。',
+              true,
+            ) +
+              details({
+                Creative: c.name,
+                影响范围:
+                  linked(c)
+                    .map((r) => r.name)
+                    .join('；') || '暂无关联',
+              }),
+            foot('crYes', '确认' + status(!c.on), id),
+          );
+        }
+        function creativeForm(id) {
+          const a = asset(id);
+          ctx = id;
+          dlg(
+            '创建 Creative',
+            `<div class="fields">${field('Creative Name *', inp('cname', a ? a.name.replace(/\.[^.]+$/, '') + '_Creative' : '', 'text'), true)}${field('App', sel('capp', apps, app, undefined, 'disabled'))}${field('OS', sel('cos', systems, a?.os || f.os || systems[0]))}${field(
+              '创意类型',
+              sel(
+                'ctype',
+                [
+                  ['image', 'Image · 图片'],
+                  ['vast', 'VAST · 视频'],
+                  ['native', 'Native · 原生'],
+                ],
+                a?.media === '视频' ? 'vast' : 'image',
+              ),
+            )}${field('语言', sel('clang', langs, a?.lang || f.lang || 'en'))}${field('状态', sel('con', ['暂停', '开启'], '暂停'))}<label class="field">Ad Slot Size<select id="slot"></select></label></div><div id="assetPick" class="fields gap"></div><div id="native" class="fields" hidden>${field('标题（最多 25 字符）', inp('ctitle', '', 'text', 'maxlength="25"'), true)}${field('描述（最多 90 字符）', inp('cdesc', '', 'text', 'maxlength="90"'), true)}</div><small>创建后可在列表中启停并关联 Campaign。VAST 必须同时选择视频与图片尾卡。</small>`,
+            foot('crCreate', '创建 Creative'),
+            'drawer',
+          );
+          assetPick();
+        }
+        function assetPick() {
+          const type = val('ctype'),
+            os = val('cos'),
+            a = db.assets.filter((x) => x.app === app && x.os === os),
+            media = (t) => a.filter((x) => x.media === t).map((x) => [x.id, x.name + ' · ' + x.id]),
+            slots = ['320x480', '480x320', '300x250', '768x1024', '1024x768'];
+          $('slot').innerHTML = options(
+            type === 'native' ? ['1200x627'] : type === 'vast' ? slots : [...slots, '320x50', '728x90'],
+          );
+          $('native').hidden = type !== 'native';
+          $('assetPick').innerHTML =
+            field(
+              type === 'vast' ? '视频素材' : '图片素材',
+              sel('casset', media(type === 'vast' ? '视频' : '图片'), ctx, '请选择素材'),
+              true,
+            ) +
+            (type === 'vast'
+              ? field('Endcard · 图片尾卡', sel('cend', media('图片'), '', '请选择图片'), true)
+              : '');
+        }
+        function createCreative() {
+          const type = val('ctype'),
+            c = {
+              app,
+              os: val('cos'),
+              lang: val('clang'),
+              type,
+              name: val('cname'),
+              on: val('con') === '开启',
+              slot: val('slot'),
+              asset: val('casset'),
+              end: type === 'vast' ? val('cend') : '',
+              title: type === 'native' ? val('ctitle') : '',
+              desc: type === 'native' ? val('cdesc') : '',
+            };
+          if (!c.name || !c.asset || (type === 'vast' && !c.end) || (type === 'native' && (!c.title || !c.desc)))
+            return error('请补齐名称、素材和此类型的必填字段');
+          if (db.creatives.filter((c) => c.day === today()).length >= 1500) return error('今日创建已达 1,500 个');
+          c.day = today();
+          API.addCreative(c);
+          close();
+          mediaTab = 0;
+          filters[1] = f = fresh();
+          render();
+          toast('已创建 Creative · ' + c.id);
+        }
+        // Events and transient UI state
+        function toggle(set, k, on = !set.has(k)) {
+          if (on) set.add(k);
+          else set.delete(k);
+        }
+        function switchRow(id) {
+          const r = row(id),
+            on = !target(r).on,
+            e = on ? valid(r, { ...draft(r), on }) : '';
+          if (e)
+            return dlg(
+              '无法开启 Campaign',
+              tip(esc(e), true) +
+                details({
+                  Campaign: r.name,
+                  日预算: cash(target(r).budget),
+                  有效创意: r.cr.filter((x) => creative(x).on).length,
+                }),
+              btn('close', '关闭') + btn('edit', '编辑配置', id, 'primary'),
+            );
+          stage(r, { on });
+          content();
+        }
+        function linkPage(id) {
+          close();
+          mediaTab = 0;
+          filters[1] = { ...fresh(), cid: id, os: row(id).os };
+          go(1);
+        }
+        function resetConfirm() {
+          dlg(
+            '重置演示数据？',
+            tip(
+              '将清除三个 App 的本地修改、草稿、计划和操作记录，恢复初始模拟数据。此操作不可撤销。',
+              true,
+            ),
+            foot('wipe', '确认重置', '', true),
+          );
+        }
+        async function wipe() {
+          busy = true;
+          db = seed();
+          saveScene = {};
+          mediaTab = 0;
+          calendar = cards = false;
+          month = today().slice(0, 7);
+          chooseApp(apps[0]);
+          busy = false;
+          close();
+          persist();
+          go(0);
+          toast('已恢复初始数据');
+        }
+        async function refresh() {
+          busy = true;
+          const b = $('intro').querySelector('[data-a="refresh"]');
+          b.disabled = true;
+          b.textContent = '读取中…';
+          await API.list();
+          busy = false;
+          render();
+          toast('已刷新本地服务端列表，未提交的修改已保留');
+        }
+        function handleAction(a, id) {
+          if (busy) return;
+          const r = row(id),
+            c = creative(id);
+          switch (a) {
+            case 'tab':
+              return go(id);
+            case 'close':
+              return close();
+            case 'resetDemo':
+              return resetConfirm();
+            case 'wipe':
+              return wipe();
+            case 'config':
+              return configure();
+            case 'configSave':
+              return configSave();
+            case 'morning':
+              $('simTime').value = '09:30';
+              return;
+            case 'late':
+              $('simTime').value = '15:00';
+              return;
+            case 'next':
+              $('simDate').value = dateOf(now() + day);
+              $('simTime').value = '00:00';
+              return;
+            case 'exercise':
+              return exercise();
+            case 'refresh':
+              return refresh();
+            case 'clear':
+              filters[tab] = f = fresh();
+              fold.clear();
+              if (tab === 2) month = today().slice(0, 7);
+              return render();
+            case 'geo':
+              return geoFilter();
+            case 'unselect':
+              modal.querySelectorAll('[name=country]').forEach((e) => (e.checked = false));
+              return;
+            case 'applyGeo':
+              f.geo = checked('country');
+              close();
+              return render();
+            case 'fold':
+              toggle(fold, id);
+              return content();
+            case 'switch':
+              return switchRow(id);
+            case 'reset':
+              saveScene = {};
+              return resetDraft();
+            case 'new':
+              return editor('');
+            case 'edit':
+              return editor(id);
+            case 'storeEdit':
+              return storeEdit();
+            case 'detail':
+              return showDetail(r);
+            case 'related':
+              return linkPage(id);
+            case 'manage':
+              go(0);
+              return editor(id);
+            case 'bulk':
+              return bulk();
+            case 'doBulk':
+              return bulkModel(true);
+            case 'invalid':
+            case 'save':
+              return confirmSave(id);
+            case 'discard':
+              delete db.draft[id];
+              if (db.checks[id]?.rejected) delete db.checks[id];
+              delete saveScene[id];
+              persist();
+              close();
+              content();
+              return;
+            case 'mix':
+              batch.forEach((r, i) => ($('scene' + r.id).value = Object.keys(scenarios)[i % 5]));
+              return;
+            case 'submit':
+              if (f.only && batch.some((r) => saveScene[r.id])) {
+                f.only = false;
+                toolbar();
+              }
+              return execute(batch, true);
+            case 'check':
+              return execute([r], false);
+            case 'checkAll':
+              return execute(picked.size ? selected() : changed(), false);
+            case 'checkVisible':
+              return execute(visible(), false);
+            case 'accept':
+              log(r, '接受回查值', summary(db.checks[id].expected), summary(db.checks[id].actual));
+              delete db.checks[id];
+              persist();
+              close();
+              return content();
+            case 'reapply':
+              if (dirty(r)) {
+                close();
+                return toast('已存在新草稿，请先处理');
+              }
+              stage(r, db.checks[id].expected);
+              close();
+              content();
+              return confirmSave(id);
+            case 'calendar':
+              calendar = !!Number(id);
+              f.from = f.to = '';
+              return render();
+            case 'month':
+              month =
+                +id === 0
+                  ? today().slice(0, 7)
+                  : dateOf(Date.UTC(+month.slice(0, 4), +month.slice(5) - 1 + +id, 1)).slice(0, 7);
+              return content();
+            case 'plan':
+              return planForm();
+            case 'pall':
+            case 'pnone':
+              modal.querySelectorAll('[name=pc]').forEach((x) => {
+                if (a === 'pnone' || !x.parentElement.hidden) x.checked = a === 'pall';
+              });
+              return planInfo();
+            case 'savePlan':
+              return planInfo(true);
+            case 'planDetail':
+              return planDetail(id);
+            case 'cancelPlan':
+              return planDetail(id, true);
+            case 'cancelYes':
+              API.cancel(db.plans.find((p) => p.id === id));
+              close();
+              content();
+              return toast('已取消预约');
+            case 'log': {
+              const l = db.logs.find((x) => x.id === id);
+              return dlg(
+                '操作详情 · ' + id,
+                details(Object.fromEntries(logHeads.map((h, i) => [h, logLine(l)[i] || '—']))),
+              );
+            }
+            case 'export':
+              return exportCsv();
+            case 'cards':
+              cards = !!Number(id);
+              return render();
+            case 'mediaTab':
+              mediaTab = +id;
+              f.status = '';
+              return render();
+            case 'preview':
+              return preview(id);
+            case 'links':
+              return showLinks(id);
+            case 'attach':
+              return manageLinks(id);
+            case 'attachYes': {
+              const ids = checked('attach'),
+                rows = current().filter((r) => r.os === c.os && r.cr.includes(id) !== ids.includes(r.id));
+              if (!rows.length) return error('未更改任何关联');
+              const reason = API.attach(c, rows);
+              if (reason) return error(reason);
+              close();
+              content();
+              return toast('已更新 ' + rows.length + ' 条关联');
+            }
+            case 'crSwitch':
+              return confirmCr(id);
+            case 'crYes': {
+              const reason = API.setCreative(c, !c.on);
+              if (reason) return error(reason);
+              close();
+              content();
+              return toast('创意已' + status(c.on));
+            }
+            case 'createCr':
+              return creativeForm(id);
+            case 'crCreate':
+              return createCreative();
+          }
+        }
+        for (const mount of [$('nav'), $('settings'), $('intro'), $('tools'), host, $('dock'), modal])
+          mount.onclick = (e) => {
+            const b = e.target.closest('button[data-a]');
+            if (b && !b.disabled) handleAction(b.dataset.a, b.dataset.id);
+          };
+        $('tools').oninput = (e) => {
+          if (e.target.id === 'q') {
+            f.q = e.target.value;
+            content();
+            for (const el of host.querySelectorAll('.scroll')) el.scrollTop = 0;
+          }
+        };
+        $('tools').onchange = (e) => {
+          const x = e.target;
+          if (x.id === 'q') return;
+          if (x.id === 'app') {
+            chooseApp(x.value);
+            render();
+          } else {
+            f[x.id] = x.type === 'checkbox' ? x.checked : x.value;
+            content();
+          }
+        };
+        host.onchange = (e) => {
+          if(e.target.id==='origin'){ f.origin=e.target.value;content();for(const el of host.querySelectorAll('.scroll'))el.scrollTop=0;return; }
+          const x = e.target,
+            k = x.dataset;
+          if (k.pick) toggle(picked, k.pick, x.checked);
+          else if (k.all)
+            visible()
+              .filter((r) => r.os === k.all)
+              .forEach((r) => toggle(picked, r.id, x.checked));
+          else return;
+          content();
+        };
+        host.onfocusin = (e) => {
+          const el = e.target;
+          if (el.dataset.budget) {
+            el.value = el.value.replaceAll(',', '');
+            el.select();
+          }
+        };
+        host.onfocusout = (e) => {
+          const el = e.target;
+          if (el.dataset.budget) {
+            const r = row(el.dataset.budget);
+            if (!r) return;
+            el.value = raw(target(r).budget);
+            if (f.only && !dirty(r))
+              setTimeout(() => {
+                if (!tab && f.only && !dirty(r)) content();
+              }, 120);
+          }
+        };
+        host.oninput = (e) => {
+          if (e.target.dataset.budget) editInput(e.target);
+        };
+        host.onkeydown = (e) => {
+          const el = e.target,
+            id = el.dataset.budget;
+          if (!id) return;
+          if (e.key === 'Escape') {
+            el.value = row(id).budget;
+            editInput(el);
+            el.blur();
+          }
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const inputs = [...host.querySelectorAll('[data-budget]:enabled')],
+              next = inputs[inputs.indexOf(el) + (e.shiftKey ? -1 : 1)];
+            if (next) next.focus();
+            else el.blur();
+          }
+        };
+        modal.oncancel = (e) => {
+          e.preventDefault();
+          close();
+        };
+        modal.oninput = (e) => {
+          const x = e.target;
+          if (x.id === 'amount') bulkModel();
+          if (x.id === 'ebudget') budgetHint();
+          if (['pdate', 'pbudget'].includes(x.id)) planInfo();
+          if (x.id === 'psearch')
+            modal
+              .querySelectorAll('[name=pc]')
+              .forEach((i) => (i.parentElement.hidden = !match(x.value, row(i.value).name, i.value)));
+        };
+        modal.onchange = (e) => {
+          const x = e.target;
+          if (x.name === 'pc') planInfo();
+          if (x.id === 'method') bulkModel();
+          if (['egoal', 'eos', 'eapp', 'etype'].includes(x.id)) {
+            if (['eos', 'eapp'].includes(x.id)) changeTargets();
+            editGoal();
+          }
+          if (['ctype', 'cos'].includes(x.id)) assetPick();
+        };
+        // Embedded, original silent demo clip. Only set a video source when previewing.
+        const sampleVideo =
+          'data:video/webm;codecs=vp8;base64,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';
+        API.flush();
+        persist();
+        render();
+      })();
+    </script>
+  </body></html>
